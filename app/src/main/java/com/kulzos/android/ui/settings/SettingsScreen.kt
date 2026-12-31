@@ -71,7 +71,7 @@ fun SettingsScreen(viewModel: SettingsViewModel = hiltViewModel()) {
     val settings by viewModel.settings.collectAsStateWithLifecycle()
     val reader = LocalReaderTextStyle.current
     Column(Modifier.fillMaxSize()) {
-        TopAppBar(title = { Text("ayarlar") })
+        TopAppBar(title = { com.kulzos.android.ui.components.BrandTitle("ayarlar") })
         Column(
             Modifier
                 .fillMaxSize()

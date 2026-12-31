@@ -120,7 +120,7 @@ fun SearchScreen(
         if (initialQuery.isNotBlank()) viewModel.onQuery(initialQuery)
     }
     Column(Modifier.fillMaxSize()) {
-        TopAppBar(title = { Text("ara") })
+        TopAppBar(title = { com.kulzos.android.ui.components.BrandTitle("ara") })
         OutlinedTextField(
             value = state.query,
             onValueChange = viewModel::onQuery,

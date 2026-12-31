@@ -34,6 +34,7 @@ import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.kulzos.android.domain.FeedItem
 import com.kulzos.android.domain.HomeHighlight
+import com.kulzos.android.ui.components.BrandTitle
 import com.kulzos.android.ui.components.EmptyPane
 import com.kulzos.android.ui.components.ErrorPane
 import com.kulzos.android.ui.components.FeedSkeleton
@@ -49,7 +50,7 @@ fun GundemScreen(
     val state by viewModel.state.collectAsStateWithLifecycle()
     LaunchedEffect(Unit) { viewModel.loadHome() }
     Column(Modifier.fillMaxSize()) {
-        TopAppBar(title = { Text("kulzos") })
+        TopAppBar(title = { BrandTitle("kulzos") })
         Row(
             modifier = Modifier
                 .fillMaxWidth()
@@ -113,7 +114,7 @@ fun BugunScreen(
     val state by viewModel.state.collectAsStateWithLifecycle()
     LaunchedEffect(Unit) { viewModel.loadBugun() }
     Column(Modifier.fillMaxSize()) {
-        TopAppBar(title = { Text("bugün") })
+        TopAppBar(title = { BrandTitle("bugün") })
         PullToRefreshBox(
             isRefreshing = state.refreshing,
             onRefresh = { viewModel.loadBugun(force = true) },

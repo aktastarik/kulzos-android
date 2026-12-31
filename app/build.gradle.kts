@@ -89,6 +89,7 @@ dependencies {
     implementation(libs.androidx.paging.compose)
     implementation(libs.androidx.datastore.preferences)
     implementation(libs.androidx.browser)
+    implementation(libs.androidx.core.splashscreen)
 
     implementation(libs.okhttp)
     implementation(libs.okhttp.logging)
