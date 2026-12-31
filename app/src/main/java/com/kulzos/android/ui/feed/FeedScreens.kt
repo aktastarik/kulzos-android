@@ -1,6 +1,7 @@
 package com.kulzos.android.ui.feed
 
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
@@ -9,16 +10,19 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.rememberLazyListState
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
+import androidx.compose.material3.pulltorefresh.PullToRefreshBox
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -32,7 +36,7 @@ import com.kulzos.android.domain.FeedItem
 import com.kulzos.android.domain.HomeHighlight
 import com.kulzos.android.ui.components.EmptyPane
 import com.kulzos.android.ui.components.ErrorPane
-import com.kulzos.android.ui.components.LoadingPane
+import com.kulzos.android.ui.components.FeedSkeleton
 import kotlinx.coroutines.flow.distinctUntilChanged
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -49,7 +53,8 @@ fun GundemScreen(
         Row(
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(horizontal = 12.dp),
+                .horizontalScroll(rememberScrollState())
+                .padding(horizontal = 12.dp, vertical = 4.dp),
             horizontalArrangement = Arrangement.spacedBy(8.dp),
         ) {
             HomeSection.entries.forEach { section ->
@@ -57,32 +62,44 @@ fun GundemScreen(
                     selected = state.section == section,
                     onClick = { viewModel.loadHome(section) },
                     label = { Text(section.label) },
+                    modifier = Modifier.heightIn(min = 40.dp),
                 )
             }
         }
-        when {
-            state.loading && state.items.isEmpty() && state.home == null -> LoadingPane()
-            state.error != null && state.items.isEmpty() && state.home == null ->
-                ErrorPane(state.error ?: "hata", onRetry = { viewModel.loadHome(force = true) })
-            state.section == HomeSection.GUNUN -> {
-                val highlight = state.home?.topicOfDay
-                if (highlight == null) EmptyPane("günün başlığı yok")
-                else HighlightCard(highlight, onOpenHighlight)
+        PullToRefreshBox(
+            isRefreshing = state.refreshing,
+            onRefresh = { viewModel.loadHome(force = true) },
+            modifier = Modifier.fillMaxSize(),
+        ) {
+            when {
+                state.loading && state.items.isEmpty() && state.home == null -> FeedSkeleton()
+                state.error != null && state.items.isEmpty() && state.home == null ->
+                    ErrorPane(state.error ?: "hata", onRetry = { viewModel.loadHome(force = true) })
+                state.section == HomeSection.GUNUN -> {
+                    val highlight = state.home?.topicOfDay
+                    if (highlight == null) {
+                        EmptyPane("günün başlığı yok", onRetry = { viewModel.loadHome(force = true) })
+                    } else {
+                        HighlightCard(highlight, onOpenHighlight)
+                    }
+                }
+                state.items.isEmpty() && state.section != HomeSection.GUNUN ->
+                    EmptyPane("bu listede başlık yok", onRetry = { viewModel.loadHome(force = true) })
+                else -> FeedList(
+                    items = state.items,
+                    loadingMore = state.loading,
+                    onOpen = onOpenFeedItem,
+                    onEnd = { viewModel.loadMoreHome() },
+                    header = {
+                        if (state.section == HomeSection.GUNDEM) {
+                            state.home?.topicOfDay?.let { HighlightCard(it, onOpenHighlight) }
+                        }
+                        if (state.section == HomeSection.GECENYIL) {
+                            state.home?.yearAgo?.let { HighlightCard(it, onOpenHighlight) }
+                        }
+                    },
+                )
             }
-            else -> FeedList(
-                items = state.items,
-                loadingMore = state.loading,
-                onOpen = onOpenFeedItem,
-                onEnd = { viewModel.loadMoreHome() },
-                header = {
-                    if (state.section == HomeSection.GUNDEM) {
-                        state.home?.topicOfDay?.let { HighlightCard(it, onOpenHighlight) }
-                    }
-                    if (state.section == HomeSection.GECENYIL) {
-                        state.home?.yearAgo?.let { HighlightCard(it, onOpenHighlight) }
-                    }
-                },
-            )
         }
     }
 }
@@ -97,17 +114,23 @@ fun BugunScreen(
     LaunchedEffect(Unit) { viewModel.loadBugun() }
     Column(Modifier.fillMaxSize()) {
         TopAppBar(title = { Text("bugün") })
-        when {
-            state.loading && state.items.isEmpty() -> LoadingPane()
-            state.error != null && state.items.isEmpty() ->
-                ErrorPane(state.error ?: "hata", onRetry = { viewModel.loadBugun(force = true) })
-            state.items.isEmpty() -> EmptyPane("bugün başlık yok")
-            else -> FeedList(
-                items = state.items,
-                loadingMore = state.loading,
-                onOpen = onOpenFeedItem,
-                onEnd = { viewModel.loadMoreBugun() },
-            )
+        PullToRefreshBox(
+            isRefreshing = state.refreshing,
+            onRefresh = { viewModel.loadBugun(force = true) },
+            modifier = Modifier.fillMaxSize(),
+        ) {
+            when {
+                state.loading && state.items.isEmpty() -> FeedSkeleton()
+                state.error != null && state.items.isEmpty() ->
+                    ErrorPane(state.error ?: "hata", onRetry = { viewModel.loadBugun(force = true) })
+                state.items.isEmpty() -> EmptyPane("bugün başlık yok", onRetry = { viewModel.loadBugun(force = true) })
+                else -> FeedList(
+                    items = state.items,
+                    loadingMore = state.loading,
+                    onOpen = onOpenFeedItem,
+                    onEnd = { viewModel.loadMoreBugun() },
+                )
+            }
         }
     }
 }
@@ -139,13 +162,7 @@ private fun FeedList(
             HorizontalDivider()
         }
         if (loadingMore) {
-            item {
-                Text(
-                    "yükleniyor…",
-                    modifier = Modifier.padding(16.dp),
-                    style = MaterialTheme.typography.bodyMedium,
-                )
-            }
+            item { FeedSkeleton(rows = 2) }
         }
     }
 }
@@ -155,8 +172,9 @@ fun FeedRow(item: FeedItem, onOpen: (FeedItem) -> Unit) {
     Column(
         modifier = Modifier
             .fillMaxWidth()
+            .heightIn(min = 64.dp)
             .clickable { onOpen(item) }
-            .padding(horizontal = 16.dp, vertical = 14.dp),
+            .padding(horizontal = 20.dp, vertical = 14.dp),
     ) {
         Text(item.title, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
         Spacer(Modifier.height(4.dp))
@@ -167,7 +185,11 @@ fun FeedRow(item: FeedItem, onOpen: (FeedItem) -> Unit) {
             item.info?.let { add(it) }
         }.joinToString(" · ")
         if (meta.isNotBlank()) {
-            Text(meta, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.7f))
+            Text(
+                meta,
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.7f),
+            )
         }
     }
 }
@@ -178,7 +200,7 @@ fun HighlightCard(highlight: HomeHighlight, onOpen: (HomeHighlight) -> Unit) {
         modifier = Modifier
             .fillMaxWidth()
             .clickable { onOpen(highlight) }
-            .padding(16.dp),
+            .padding(20.dp),
     ) {
         Text("öne çıkan", style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.primary)
         Spacer(Modifier.height(6.dp))

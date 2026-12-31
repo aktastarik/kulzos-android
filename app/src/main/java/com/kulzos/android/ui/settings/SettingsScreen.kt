@@ -1,11 +1,16 @@
 package com.kulzos.android.ui.settings
 
+import androidx.compose.foundation.horizontalScroll
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.MaterialTheme
@@ -20,9 +25,12 @@ import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewModelScope
+import com.kulzos.android.data.settings.FontChoice
+import com.kulzos.android.data.settings.LineSpacing
 import com.kulzos.android.data.settings.SettingsRepository
 import com.kulzos.android.data.settings.ThemeMode
 import com.kulzos.android.data.settings.UserSettings
+import com.kulzos.android.ui.theme.LocalReaderTextStyle
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
@@ -47,18 +55,32 @@ class SettingsViewModel @Inject constructor(
     fun setFontScale(scale: Float) {
         viewModelScope.launch { repository.setFontScale(scale) }
     }
+
+    fun setFontChoice(choice: FontChoice) {
+        viewModelScope.launch { repository.setFontChoice(choice) }
+    }
+
+    fun setLineSpacing(spacing: LineSpacing) {
+        viewModelScope.launch { repository.setLineSpacing(spacing) }
+    }
 }
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun SettingsScreen(viewModel: SettingsViewModel = hiltViewModel()) {
     val settings by viewModel.settings.collectAsStateWithLifecycle()
+    val reader = LocalReaderTextStyle.current
     Column(Modifier.fillMaxSize()) {
         TopAppBar(title = { Text("ayarlar") })
-        Column(Modifier.padding(16.dp)) {
+        Column(
+            Modifier
+                .fillMaxSize()
+                .verticalScroll(rememberScrollState())
+                .padding(16.dp),
+        ) {
             Text("tema", style = MaterialTheme.typography.titleMedium)
             Spacer(Modifier.height(8.dp))
-            androidx.compose.foundation.layout.Row {
+            ChipRow {
                 ThemeMode.entries.forEach { mode ->
                     FilterChip(
                         selected = settings.themeMode == mode,
@@ -69,27 +91,86 @@ fun SettingsScreen(viewModel: SettingsViewModel = hiltViewModel()) {
                                     ThemeMode.SYSTEM -> "sistem"
                                     ThemeMode.LIGHT -> "açık"
                                     ThemeMode.DARK -> "koyu"
+                                    ThemeMode.SEPIA -> "sepya"
                                 },
                             )
                         },
-                        modifier = Modifier.padding(end = 8.dp),
                     )
                 }
             }
-            Spacer(Modifier.height(24.dp))
+            Spacer(Modifier.height(20.dp))
+            Text("yazı tipi", style = MaterialTheme.typography.titleMedium)
+            Spacer(Modifier.height(8.dp))
+            ChipRow {
+                FontChoice.entries.forEach { choice ->
+                    FilterChip(
+                        selected = settings.fontChoice == choice,
+                        onClick = { viewModel.setFontChoice(choice) },
+                        label = {
+                            Text(
+                                when (choice) {
+                                    FontChoice.SANS -> "sans"
+                                    FontChoice.SERIF -> "serif"
+                                    FontChoice.MONO -> "mono"
+                                },
+                            )
+                        },
+                    )
+                }
+            }
+            Spacer(Modifier.height(20.dp))
+            Text("satır aralığı", style = MaterialTheme.typography.titleMedium)
+            Spacer(Modifier.height(8.dp))
+            ChipRow {
+                LineSpacing.entries.forEach { spacing ->
+                    FilterChip(
+                        selected = settings.lineSpacing == spacing,
+                        onClick = { viewModel.setLineSpacing(spacing) },
+                        label = {
+                            Text(
+                                when (spacing) {
+                                    LineSpacing.COMPACT -> "sıkı"
+                                    LineSpacing.NORMAL -> "normal"
+                                    LineSpacing.RELAXED -> "ferah"
+                                },
+                            )
+                        },
+                    )
+                }
+            }
+            Spacer(Modifier.height(20.dp))
             Text("yazı boyutu", style = MaterialTheme.typography.titleMedium)
             Slider(
                 value = settings.fontScale,
                 onValueChange = viewModel::setFontScale,
-                valueRange = 0.85f..1.45f,
+                valueRange = 0.85f..1.55f,
                 modifier = Modifier.fillMaxWidth(),
             )
-            Text("örnek girdi metni bu boyutta görünür.", style = MaterialTheme.typography.bodyLarge)
+            Text(
+                "örnek girdi: sözlük okumak, uzun metni rahat satırlarla izlemektir.",
+                style = MaterialTheme.typography.bodyLarge.copy(
+                    fontFamily = reader.fontFamily,
+                    fontSize = MaterialTheme.typography.bodyLarge.fontSize,
+                    lineHeight = MaterialTheme.typography.bodyLarge.lineHeight,
+                ),
+            )
             Spacer(Modifier.height(24.dp))
             Text(
                 "bu uygulama kulzos.com için resmi olmayan bir okuma istemcisidir. içerik yazarlarına aittir.",
                 style = MaterialTheme.typography.bodyMedium,
             )
         }
+    }
+}
+
+@Composable
+private fun ChipRow(content: @Composable () -> Unit) {
+    Row(
+        modifier = Modifier
+            .fillMaxWidth()
+            .horizontalScroll(rememberScrollState()),
+        horizontalArrangement = Arrangement.spacedBy(8.dp),
+    ) {
+        content()
     }
 }

@@ -7,7 +7,8 @@ kulzos.com için **resmi olmayan** bir Android okuma istemcisi. Siteyle bağlant
 - Gündem, bugün, günün başlığı, bir yıl önce bugün ve en beğenilenler
 - Başlık içinde sayfalı girdiler, yazar ve girdi bağlantıları
 - Arama ve yazar profili
-- Tema (sistem / açık / koyu) ve yazı boyutu
+- Tema (sistem / açık / koyu / sepya), yazı tipi, boyut ve satır aralığı
+- Geniş ekranda liste-detay düzeni, aşağı çekerek yenileme
 - Çevrimdışı için HTTP ve Room önbelleği
 
 Giriş, yazma, oy ve mesajlaşma bu sürümde yoktur.

@@ -3,6 +3,7 @@ package com.kulzos.android.ui.topic
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.material.icons.Icons
@@ -15,6 +16,7 @@ import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
+import androidx.compose.material3.pulltorefresh.PullToRefreshBox
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
@@ -26,9 +28,10 @@ import androidx.paging.LoadState
 import androidx.paging.compose.collectAsLazyPagingItems
 import androidx.paging.compose.itemKey
 import com.kulzos.android.data.remote.KulzosUrls
+import com.kulzos.android.ui.components.EmptyPane
 import com.kulzos.android.ui.components.EntryCard
 import com.kulzos.android.ui.components.ErrorPane
-import com.kulzos.android.ui.components.LoadingPane
+import com.kulzos.android.ui.components.FeedSkeleton
 import com.kulzos.android.ui.components.shareText
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -38,16 +41,18 @@ fun TopicScreen(
     onInternalLink: (String) -> Unit,
     onAuthor: (String) -> Unit,
     onOpenEntry: (Int) -> Unit,
+    showBack: Boolean = true,
     viewModel: TopicViewModel = hiltViewModel(),
 ) {
     val header by viewModel.header.collectAsStateWithLifecycle()
     val paging = viewModel.entries.collectAsLazyPagingItems()
     val context = LocalContext.current
+    val refreshing = paging.loadState.refresh is LoadState.Loading && paging.itemCount > 0
     Column(Modifier.fillMaxSize()) {
         TopAppBar(
             title = {
                 Column {
-                    Text(header?.title ?: "başlık")
+                    Text(header?.title ?: "başlık", maxLines = 2)
                     header?.let {
                         Text(
                             "${it.totalEntries} girdi · ${it.totalPages} sayfa",
@@ -57,8 +62,10 @@ fun TopicScreen(
                 }
             },
             navigationIcon = {
-                IconButton(onClick = onBack) {
-                    Icon(Icons.AutoMirrored.Outlined.ArrowBack, contentDescription = "geri")
+                if (showBack) {
+                    IconButton(onClick = onBack) {
+                        Icon(Icons.AutoMirrored.Outlined.ArrowBack, contentDescription = "geri")
+                    }
                 }
             },
             actions = {
@@ -71,27 +78,69 @@ fun TopicScreen(
                 }
             },
         )
-        when (val refresh = paging.loadState.refresh) {
-            is LoadState.Loading -> LoadingPane()
-            is LoadState.Error -> ErrorPane(
-                refresh.error.message ?: "başlık yüklenemedi",
-                onRetry = { paging.retry() },
-            )
-            else -> LazyColumn(Modifier.fillMaxSize()) {
-                items(count = paging.itemCount, key = paging.itemKey { it.id }) { index ->
-                    val entry = paging[index] ?: return@items
-                    EntryCard(
-                        entry = entry,
+        PullToRefreshBox(
+            isRefreshing = refreshing,
+            onRefresh = { paging.refresh() },
+            modifier = Modifier.fillMaxSize(),
+        ) {
+            when (val refresh = paging.loadState.refresh) {
+                is LoadState.Loading -> if (paging.itemCount == 0) FeedSkeleton() else EntryList(
+                    paging = paging,
+                    parser = viewModel.parser,
+                    onInternalLink = onInternalLink,
+                    onAuthor = onAuthor,
+                    onOpenEntry = onOpenEntry,
+                )
+                is LoadState.Error -> ErrorPane(
+                    refresh.error.message ?: "başlık yüklenemedi",
+                    onRetry = { paging.retry() },
+                )
+                else -> if (paging.itemCount == 0) {
+                    EmptyPane("bu başlıkta girdi yok", onRetry = { paging.refresh() })
+                } else {
+                    EntryList(
+                        paging = paging,
                         parser = viewModel.parser,
                         onInternalLink = onInternalLink,
                         onAuthor = onAuthor,
                         onOpenEntry = onOpenEntry,
                     )
-                    HorizontalDivider()
                 }
-                if (paging.loadState.append is LoadState.Loading) {
-                    item { Text("yükleniyor…", modifier = Modifier.padding(16.dp)) }
-                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun EntryList(
+    paging: androidx.paging.compose.LazyPagingItems<com.kulzos.android.domain.Entry>,
+    parser: com.kulzos.android.data.remote.KulzosParser,
+    onInternalLink: (String) -> Unit,
+    onAuthor: (String) -> Unit,
+    onOpenEntry: (Int) -> Unit,
+) {
+    LazyColumn(Modifier.fillMaxSize()) {
+        items(count = paging.itemCount, key = paging.itemKey { it.id }) { index ->
+            val entry = paging[index] ?: return@items
+            EntryCard(
+                entry = entry,
+                parser = parser,
+                onInternalLink = onInternalLink,
+                onAuthor = onAuthor,
+                onOpenEntry = onOpenEntry,
+            )
+            HorizontalDivider()
+        }
+        if (paging.loadState.append is LoadState.Loading) {
+            item { FeedSkeleton(rows = 2) }
+        }
+        val appendError = paging.loadState.append as? LoadState.Error
+        if (appendError != null) {
+            item {
+                ErrorPane(
+                    appendError.error.message ?: "devamı yüklenemedi",
+                    onRetry = { paging.retry() },
+                )
             }
         }
     }
@@ -104,6 +153,7 @@ fun EntryScreen(
     onInternalLink: (String) -> Unit,
     onAuthor: (String) -> Unit,
     onOpenTopic: (Int, String) -> Unit,
+    showBack: Boolean = true,
     viewModel: EntryViewModel = hiltViewModel(),
 ) {
     val page by viewModel.page.collectAsStateWithLifecycle()
@@ -114,8 +164,10 @@ fun EntryScreen(
         TopAppBar(
             title = { Text(page?.title ?: "girdi") },
             navigationIcon = {
-                IconButton(onClick = onBack) {
-                    Icon(Icons.AutoMirrored.Outlined.ArrowBack, contentDescription = "geri")
+                if (showBack) {
+                    IconButton(onClick = onBack) {
+                        Icon(Icons.AutoMirrored.Outlined.ArrowBack, contentDescription = "geri")
+                    }
                 }
             },
             actions = {
@@ -130,7 +182,7 @@ fun EntryScreen(
             },
         )
         when {
-            loading -> LoadingPane()
+            loading -> FeedSkeleton(rows = 3)
             error != null -> ErrorPane(error ?: "hata", onRetry = viewModel::refresh)
             page == null -> ErrorPane("girdi yok", onRetry = viewModel::refresh)
             else -> {
@@ -141,8 +193,14 @@ fun EntryScreen(
                             text = "başlığa git",
                             color = MaterialTheme.colorScheme.primary,
                             modifier = Modifier
-                                .clickable { onOpenTopic(current.id, current.coreLink.trim('/').split('/').getOrNull(1).orEmpty()) }
-                                .padding(16.dp),
+                                .clickable {
+                                    onOpenTopic(
+                                        current.id,
+                                        current.coreLink.trim('/').split('/').getOrNull(1).orEmpty(),
+                                    )
+                                }
+                                .heightIn(min = 48.dp)
+                                .padding(horizontal = 20.dp, vertical = 14.dp),
                         )
                     }
                     items(current.entries.size) { index ->

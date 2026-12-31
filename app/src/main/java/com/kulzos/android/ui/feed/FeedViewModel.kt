@@ -41,7 +41,14 @@ class FeedViewModel @Inject constructor(
 
     fun loadHome(section: HomeSection = _state.value.section, force: Boolean = false) {
         viewModelScope.launch {
-            _state.update { it.copy(loading = it.items.isEmpty() && it.home == null, error = null, section = section) }
+            _state.update {
+                it.copy(
+                    loading = it.items.isEmpty() && it.home == null,
+                    refreshing = force,
+                    error = null,
+                    section = section,
+                )
+            }
             try {
                 val home = repository.home(force)
                 val items = when (section) {
@@ -71,14 +78,21 @@ class FeedViewModel @Inject constructor(
 
     fun loadBugun(force: Boolean = false) {
         viewModelScope.launch {
-            _state.update { it.copy(loading = it.items.isEmpty(), error = null) }
+            _state.update { it.copy(loading = it.items.isEmpty(), refreshing = force, error = null) }
             try {
                 val items = repository.feed(FeedKind.BUGUN, 1, force)
                 _state.update {
-                    it.copy(loading = false, items = items, page = 1, endReached = items.size < 30, error = null)
+                    it.copy(
+                        loading = false,
+                        refreshing = false,
+                        items = items,
+                        page = 1,
+                        endReached = items.size < 30,
+                        error = null,
+                    )
                 }
             } catch (error: Exception) {
-                _state.update { it.copy(loading = false, error = error.message ?: "yüklenemedi") }
+                _state.update { it.copy(loading = false, refreshing = false, error = error.message ?: "yüklenemedi") }
             }
         }
     }

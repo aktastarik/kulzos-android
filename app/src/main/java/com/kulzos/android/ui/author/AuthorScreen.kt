@@ -35,7 +35,7 @@ import com.kulzos.android.data.repo.KulzosRepository
 import com.kulzos.android.domain.AuthorProfile
 import com.kulzos.android.domain.FeedItem
 import com.kulzos.android.ui.components.ErrorPane
-import com.kulzos.android.ui.components.LoadingPane
+import com.kulzos.android.ui.components.FeedSkeleton
 import com.kulzos.android.ui.feed.FeedRow
 import com.kulzos.android.ui.feed.HighlightCard
 import com.kulzos.android.ui.nav.AuthorRoute
@@ -100,7 +100,7 @@ fun AuthorScreen(
             },
         )
         when {
-            state.loading -> LoadingPane()
+            state.loading -> FeedSkeleton(rows = 5)
             state.error != null -> ErrorPane(state.error ?: "hata", onRetry = viewModel::refresh)
             state.profile == null -> ErrorPane("yazar yok", onRetry = viewModel::refresh)
             else -> {

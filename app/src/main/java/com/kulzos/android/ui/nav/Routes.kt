@@ -27,3 +27,6 @@ data class EntryRoute(val id: Int)
 
 @Serializable
 data class AuthorRoute(val slug: String)
+
+@Serializable
+data object DetailPlaceholderRoute
