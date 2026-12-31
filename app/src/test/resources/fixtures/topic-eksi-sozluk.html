@@ -1,0 +1,913 @@
+<!DOCTYPE html>
+
+<html lang="tr" data-gorunum="sistem">
+
+<head>
+
+	
+        <link rel="stylesheet" href="/css/style_final-1794527519.min.css" type="text/css"/>
+
+	
+    <link rel="search" type="application/opensearchdescription+xml" href="/json/opensearch.xml" title="kulzos'da ara"/>
+
+    <meta name="google-site-verification" content="bawo3Y5u7ev5hFAG9KHHHw2QzXjMlyCPMloIWa4djEM"/>
+
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+
+    <meta http-equiv="content-language" content="tr">
+
+    <meta property="og:site_name" content="kulzos">
+
+    <meta property="og:locale" content="tr_TR">
+
+    <meta property="og:type" content="article">
+
+    <meta property="og:image" content="/img/ogimage.png"/>
+
+    <meta property="og:image:secure_url" content="/img/ogimage.png"/>
+
+    <meta name="twitter:card" content="summary"/>
+
+    <meta name="twitter:site" content="@kulzoSozluk"/>
+
+    <meta name="twitter:image" content="/img/ogimage.png"/>
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no"/>
+
+    <link rel="manifest" href="/manifest.webmanifest"/>
+	    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)"/>
+    <meta name="theme-color" content="#111518" media="(prefers-color-scheme: dark)"/>
+	    <meta name="apple-mobile-web-app-capable" content="yes"/>
+    <meta name="mobile-web-app-capable" content="yes"/>
+    <meta name="apple-mobile-web-app-title" content="kulzos"/>
+    <meta name="apple-mobile-web-app-status-bar-style" content="default"/>
+    <link rel="apple-touch-icon" href="/img/pwa/apple-touch-icon.png"/>
+
+
+
+    <link rel="icon" href="/img/fav.png" type="image/png"/>
+
+    <!--    <script src="/json/baslik_new.html" type="text/html"></script>-->
+
+    <script type="text/javascript" src="/js/jquery-1793729482.min.js"></script>
+
+    <script type="text/javascript" src="/js/bootstrap-3.3.7.min.js" async></script>
+
+    <script type="text/javascript" src="/js/knockout.min.js"></script>
+
+    <!--    <script type="text/javascript" src="https://knockoutjs.com/downloads/knockout-3.5.1.js"></script>-->
+
+    <!--    <script type="text/javascript" src="https://knockoutjs.com/downloads/knockout-3.5.0.debug.js"></script>-->
+
+    <!--    <script type="text/javascript"-->
+
+    <!--            src="https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/3.3.7/js/bootstrap.min.js" async></script>-->
+
+    <!--    <script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.2.1/jquery.min.js" async></script>-->
+
+    <!--    <script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/knockout/3.5.0/knockout-min.js"-->
+
+    <!--            async></script>-->
+
+
+
+    <link rel="preconnect" href="https://fonts.gstatic.com/" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css?family=Nunito:300,400,400i,600,700,800,900|Roboto+Condensed:400,700|Merriweather:300i&subset=latin-ext"
+
+          rel="stylesheet">
+
+    <link rel="stylesheet" href="/css/css-60fdefee3171cc1d361a2eb12b1b6e3a.css" type="text/css"/>
+	    <link rel="stylesheet" href="/css/v3-1797189068.min.css" type="text/css"/>
+	    <link rel="stylesheet" href="/css/v3-tema.css?1793739971" type="text/css"/>
+	<style id="k-tema" data-acik="#ffffff" data-koyu="#111518">:root{--k-zemin:#ffffff;--k-zemin-rgb:255, 255, 255;--k-yan:#f6f7f8;--k-yuzey:#eef1f3;--k-cizgi:#e1e5e8;--k-kaydirma:#b2babf;--k-metin:#15212a;--k-soluk:#5a6a73;--k-vurgu:#18708e;--k-vurgu-zemin:#e3eef1;--k-vurgu-metin:#ffffff;--k-uyari:#c2410c;--k-uyari-metin:#ffffff;--k-yesil:#2f9e57;--k-golge:0 16px 40px rgba(21, 33, 42, .16);--k-ust:#ffffff;--k-ust-metin:#15212a;--k-ust-soluk:#5a6a73;--k-ust-yuzey:#eef1f3;--k-ust-cizgi:#e1e5e8;--k-ust-vurgu:#18708e;--k-zemin-asil:var(--k-zemin);--k-yuzey-asil:var(--k-yuzey);--k-cizgi-asil:var(--k-cizgi);--k-metin-asil:var(--k-metin);--k-soluk-asil:var(--k-soluk);--k-vurgu-asil:var(--k-vurgu);--k-vurgu-zemin-asil:var(--k-vurgu-zemin);--k-vurgu-metin-asil:var(--k-vurgu-metin);}:root[data-gorunum="koyu"]{--k-zemin:#111518;--k-zemin-rgb:17, 21, 24;--k-yan:#161b1f;--k-yuzey:#1f262b;--k-cizgi:#2a3238;--k-kaydirma:#525c62;--k-metin:#e6ebee;--k-soluk:#9ba9b1;--k-vurgu:#6cc3df;--k-vurgu-zemin:#233840;--k-vurgu-metin:#0b1418;--k-uyari:#f2945f;--k-uyari-metin:#1a0d05;--k-yesil:#4cc47a;--k-golge:0 16px 40px rgba(0, 0, 0, .5);--k-ust:#111518;--k-ust-metin:#e6ebee;--k-ust-soluk:#9ba9b1;--k-ust-yuzey:#1f262b;--k-ust-cizgi:#2a3238;--k-ust-vurgu:#6cc3df;--k-zemin-asil:var(--k-zemin);--k-yuzey-asil:var(--k-yuzey);--k-cizgi-asil:var(--k-cizgi);--k-metin-asil:var(--k-metin);--k-soluk-asil:var(--k-soluk);--k-vurgu-asil:var(--k-vurgu);--k-vurgu-zemin-asil:var(--k-vurgu-zemin);--k-vurgu-metin-asil:var(--k-vurgu-metin);color-scheme:dark;}@media (prefers-color-scheme: dark){:root[data-gorunum="sistem"]{--k-zemin:#111518;--k-zemin-rgb:17, 21, 24;--k-yan:#161b1f;--k-yuzey:#1f262b;--k-cizgi:#2a3238;--k-kaydirma:#525c62;--k-metin:#e6ebee;--k-soluk:#9ba9b1;--k-vurgu:#6cc3df;--k-vurgu-zemin:#233840;--k-vurgu-metin:#0b1418;--k-uyari:#f2945f;--k-uyari-metin:#1a0d05;--k-yesil:#4cc47a;--k-golge:0 16px 40px rgba(0, 0, 0, .5);--k-ust:#111518;--k-ust-metin:#e6ebee;--k-ust-soluk:#9ba9b1;--k-ust-yuzey:#1f262b;--k-ust-cizgi:#2a3238;--k-ust-vurgu:#6cc3df;--k-zemin-asil:var(--k-zemin);--k-yuzey-asil:var(--k-yuzey);--k-cizgi-asil:var(--k-cizgi);--k-metin-asil:var(--k-metin);--k-soluk-asil:var(--k-soluk);--k-vurgu-asil:var(--k-vurgu);--k-vurgu-zemin-asil:var(--k-vurgu-zemin);--k-vurgu-metin-asil:var(--k-vurgu-metin);color-scheme:dark;}}</style>
+	
+		
+            <title>ekşi sözlük | kulzos</title>
+
+            <meta property="og:title" content="ekşi sözlük"/>
+
+            <meta name="keywords"
+
+                  content="ekşi, sözlük, kulzos, sözlük, meta sözlük">
+
+            <meta property="og:description" name="description" content="ekşi sözlük hakkında söylenenler">
+
+		
+	
+	
+        <link rel="canonical" href="https://kulzos.com/137/eksi-sozluk/"/>
+
+	
+	
+    <script type="text/javascript" src="/js/gezinti.js?1794070269"></script>
+    <script type="text/javascript" src="/js/cevrimdisi.js?1793822595"></script>
+
+	
+        <script type="text/javascript" src="/js/visitor-1794527519.min.js"
+
+                async></script>
+
+	
+    <script type="text/javascript" src="/js/pwa-cekmece.js?1794068179"></script>
+
+	
+    <script type="text/javascript" src="/js/merged-1793729482.min.js" async></script>
+
+    <!--    <script type="text/javascript" src="/js/dexie.min.js" async></script>-->
+
+    <!--    <script src="/js/jqueryui.min.js" async></script>-->
+
+    <script>
+
+		var sessionNick = "";
+
+		var yetki = 0;
+
+		var csrfToken = "";
+
+		var whenDefined = function ($variable, $callback) {
+
+			if ($variable[0] === '$') {// is function
+
+				if (typeof eval($variable) === "function") {
+
+					$callback();
+
+				} else {
+
+					setTimeout(function () {
+
+						whenDefined($variable, $callback);
+
+					}, 250);
+
+				}
+
+			} else {
+
+				if (window[$variable]) {
+
+					$callback();
+
+				} else {
+
+					Object.defineProperty(window, $variable, {
+
+						configurable: true,
+
+						enumerable: true,
+
+						writeable: true,
+
+						get: function () {
+
+							return this['_' + $variable];
+
+						},
+
+						set: function (val) {
+
+							this['_' + $variable] = val;
+
+							if (this['_' + $variable] != "")
+
+								$callback();
+
+						}
+
+					});
+
+				}
+
+			}
+
+		}
+
+		var db;
+
+		/*whenDefined('Dexie', function () {
+
+			// $(document).ready(function () {
+
+			db = new Dexie("CanArslan12");
+
+			db.version(2).stores({
+
+				baslik: 'id,baslik,baslikbilgi,hit,link,s,sontarih,degistarih,tarih,yazar',
+
+				basliklar: 'link,tarih,data'
+
+			});
+
+		});*/
+
+		var yardimci = 239;
+
+		var girdialt = [[], [["", "yorumlar", "comments-o"], ["", "kategori", "tags"],[["", "paylaş", "share-alt"], ["", "facebook", "facebook-square"], ["", "twitter", "twitter-square"], ["", "whatsapp", "whatsapp"]], ["-", "şikayet", "exclamation-circle"]]];
+
+		var yorumAlt = [[], [["-", "şikayet", "exclamation-circle"]]];
+
+		var filters_ayar = [[["gundem", "gündem"], ["bugun", "bugün"], ["basliktakip", "takip"], ["ukde", "ukde"],[["diğer", "diğer", "diğer"],	["yazartakip", "takip edilen yazarlar"], ["dun", "dün"], ["rastgele", "rastgele"], ["gecenay", "geçen ay"], ["gecenyil", "tarihte bugün"], ["tekkalmis", "tek kalmış yazık"], ["ukde2", "tozlanmış ukdeler"], ["guzel", "en beğenilenler"], ["basucu", "başucu eserleri"]]], [["kategorisiz", "kategorisiz"], ["bombos", "boş kalmış yazık"], ["taslaklar", "taslaklarım"], ["favori", "favorilerim"], ["sonraoku", "sonra okuyacaklarım"]]];
+
+    </script>
+
+	
+        <script type="text/javascript"
+
+                src="/js/essentials-1794898282.min.js"></script>
+
+	
+    <script type="module" src="/js/seslendir.js?1793810934"></script>
+
+	
+    <script>
+
+		var cats = [];
+
+		if (localStorage.catsVersion === 'f74909ace68e51891440e4da0b65a70c' && typeof localStorage.cats !== "undefined")
+
+			cats = JSON.parse(localStorage.cats);
+
+		else {
+
+			cats = fetch('/json/cats.php?v=f74909ace68e51891440e4da0b65a70c')
+
+				.then(res => res.json())
+
+				.then((out) => {
+
+					cats = out;
+
+					localStorage.cats = JSON.stringify(cats)
+
+				}).catch(err => console.error(err));
+
+			localStorage.catsVersion = 'f74909ace68e51891440e4da0b65a70c'
+
+		}
+
+		localStorage.dateSetting = 1
+		// localStorage.dateSetting ? localStorage.dateSetting : 1;
+
+    </script>
+
+    <!--    <script type="text/javascript" src="/js/cats--->
+
+	<!--.js" async></script>-->
+
+    <meta name="alexaVerifyID" content="P6Lu8hD5IRYMoGlHxjbZj9o3X3E"/>
+
+    <link rel="preload" href="/fonts/fontawesome-webfont.woff2" as="font" type="font/woff2" crossorigin
+
+          importance="low">
+
+
+    <link rel="preload" href="/fonts/LatoLatin-Regular.woff2" as="font" type="font/woff2" crossorigin>
+
+    <style>
+
+        @font-face {
+
+            font-family: 'LatoLatinWeb', sans-serif;
+
+            src: url('/fonts/LatoLatin-Regular.eot');
+
+            src: url('/fonts/LatoLatin-Regular.eot?#iefix') format('embedded-opentype'), /* IE6-IE8 */ url('/fonts/LatoLatin-Regular.woff2') format('woff2'), /* Modern Browsers */ url('/fonts/LatoLatin-Regular.woff') format('woff'), /* Modern Browsers */ url('/fonts/LatoLatin-Regular.ttf') format('truetype');
+
+            font-style: normal;
+
+            font-weight: normal;
+
+            text-rendering: optimizeLegibility;
+
+        }
+    </style>
+
+</head>
+
+<body id="container" class="k3 k-ziyaretci">
+
+    <!--<body id="container" style="transform: rotate(0deg) scaleX(-1);transition-duration: 1s;">-->
+
+    <a href="#" id="back-to-top" title="götür beni buralardan"><i class="fa fa-chevron-up"></i></a>
+
+	<header class="k-ust">
+	<button type="button" class="k-ikon-dugme k-ust-menu lefttrigger" aria-label="başlık listesi"><svg class="k-ikon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h10M4 18h16"/></svg></button>
+	<a class="k-logo" href="/" ajax="kulzos">kulzos</a>
+	<div id="loading"></div>
+	<div id="searchbar" class="k-ust-arama"></div>
+	<nav id="userbar" class="k-ust-hesap" aria-label="hesap">
+		<button type="button" class="k-ikon-dugme k-ara-ac" aria-label="ara" onclick="aramaAc()"><svg class="k-ikon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg></button>
+		<a class="k-ikon-dugme k-radyo" href="https://kulzos.com/radyo" target="_blank" rel="noopener" t-title="kulzos radyo" aria-label="kulzos radyo"><svg class="k-ikon" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="2"/><path d="M4.9 19.1a10 10 0 0 1 0-14.2M7.8 16.2a6 6 0 0 1 0-8.4M16.2 7.8a6 6 0 0 1 0 8.4M19.1 4.9a10 10 0 0 1 0 14.2"/></svg></a>
+					<div class="dropdown keepopen k-giris">
+				<a class="dropdown-toggle k-dugme k-dugme-hayalet" data-toggle="dropdown" role="button" data="giris">giriş yap</a>
+				<div class="dropdown-menu k-acilir k-giris-panel">
+					<form id="giris">
+						<p class="k-giris-baslik">tekrar hoş geldin</p>
+						<label for="girisnick">kullanıcı adı ya da e-posta</label>
+						<input id="girisnick" type="text" autocomplete="username"/>
+						<span class="k-giris-etiket"><label for="girissifre">şifre</label><a onclick="modalkutu('şifremi unuttum', 'sifremiunuttum', '', '')">şifremi unuttum</a></span>
+						<input id="girissifre" type="password" autocomplete="current-password"/>
+						<button type="submit" class="k-dugme k-dugme-dolu">giriş yap</button>
+						<a class="k-giris-kucuk" onclick="modalkutu('aktivasyon mail', 'aktivasyonmail', '', '')">aktivasyon e-postasını yeniden gönder</a>
+						<p class="k-giris-alt">hesabın yok mu? <a href="/kayit/" ajax="kayit">kayıt ol</a></p>
+						<div class="k-gorunum-satir"><span>görünüm</span><div class="k-gorunum" role="radiogroup" aria-label="görünüm"><button type="button" role="radio" data-gorunum="acik" aria-checked="false" onclick="gorunumSec('acik')">açık</button><button type="button" role="radio" data-gorunum="koyu" aria-checked="false" onclick="gorunumSec('koyu')">koyu</button><button type="button" role="radio" data-gorunum="sistem" aria-checked="true" onclick="gorunumSec('sistem')">sistem</button></div></div>
+					</form>
+				</div>
+			</div>
+			<a class="k-dugme k-dugme-dolu k-kayit" href="/kayit/" ajax="kayit">kayıt ol</a>
+			</nav>
+</header>
+
+    <div class="container">
+
+        <div class="row">
+
+            <div class="main withright">
+
+				<aside class="left k-sol">
+	<div class="solsagbtn k-solsag">
+		<input type="checkbox" class="ozelcheck" value="None" id="solsagbtn" name="check">
+		<label for="solsagbtn"><span>başlıklar</span><span>günün</span></label>
+	</div>
+	<nav id="filters" class="k-sekmeler" aria-label="başlık listesi" data-bind="html: filters_html()"></nav>
+	<div class="scroll k-sol-govde">
+		<div class="k-sol-bilgi">
+			<h2 class="cufon k-liste-adi">gündem</h2>
+			<span class="baslikbilgiust" title="bugün girilen girdi ve açılan başlık sayısı"><span id="bugunentry" class="bugunentry">–</span> girdi · <span id="bugunbaslik" class="bugunbaslik">–</span> başlık</span>
+			<a id="yenile" entry="" class="k-yenile" role="button" t-title="listeyi yenile" aria-label="listeyi yenile"><svg class="k-ikon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/></svg><span class="k-yenile-sayi"></span></a>
+			<a id="indir" class="k-yenile" role="button" tabindex="0" t-title="listedeki başlıkları çevrimdışı için indir" aria-label="listedeki başlıkları çevrimdışı için indir"><svg class="k-ikon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg><span class="k-yenile-sayi"></span></a>
+		</div>
+		<ul class="basliklar"></ul>
+		<nav id="basliknav" class="k-sayfa">
+			<a id="onceki" s="1" a="" c="" class="k-dugme k-dugme-cizgi" style="display: none;">önceki</a>
+			<a id="sonraki" s="2" a="" c="" class="k-dugme k-dugme-cizgi">sonraki</a>
+		</nav>
+	</div>
+</aside>
+<aside class="right k-sag">
+	<div class="right-inside">
+		<a href="#" class="k-sag-geri"><svg class="k-ikon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h10M4 18h16"/></svg>başlıklara dön</a>
+		<div id="omdb" class="omdb"></div>
+		<div id="right-page">
+							<section class="k-gunun">
+					<div class="k-gunun-ust">
+						<h2>günün</h2>
+						<select id="gunun-sec" aria-label="liste">
+															<option value="begenilen">en beğenilenleri</option>
+															<option value="garip">en garipsenenleri</option>
+															<option value="begenilmeyen">en beğenilmeyenleri</option>
+															<option value="sonraoku">sonra okunacakları</option>
+															<option value="girdi">en çok girdi girenleri</option>
+															<option value="baslik">en çok başlık açanları</option>
+															<option value="yorum">son yorumları</option>
+													</select>
+					</div>
+					<ol id="gunun-liste" class="k-gunun-liste"><li><a class="k-gunun-baslik" href="/entry/299689/" eid="299689">2027</a><span class="k-gunun-meta"><a href="/yazar/seanachie/" ajax="seanachie">seanachie</a><span class="k-gunun-say"><svg class="k-ikon" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m18 15-6-6-6 6"/></svg>2</span></span></li><li><a class="k-gunun-baslik" href="/entry/299686/" eid="299686">acf fiorentina</a><span class="k-gunun-meta"><a href="/yazar/draoighir/" ajax="draoighir">draoighir</a><span class="k-gunun-say"><svg class="k-ikon" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m18 15-6-6-6 6"/></svg>2</span></span></li><li><a class="k-gunun-baslik" href="/entry/299688/" eid="299688">progressive rock</a><span class="k-gunun-meta"><a href="/yazar/draoighir/" ajax="draoighir">draoighir</a><span class="k-gunun-say"><svg class="k-ikon" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m18 15-6-6-6 6"/></svg>1</span></span></li><li><a class="k-gunun-baslik" href="/entry/299685/" eid="299685">keldian</a><span class="k-gunun-meta"><a href="/yazar/draoighir/" ajax="draoighir">draoighir</a><span class="k-gunun-say"><svg class="k-ikon" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m18 15-6-6-6 6"/></svg>1</span></span></li><li><a class="k-gunun-baslik" href="/entry/299687/" eid="299687">metal storm</a><span class="k-gunun-meta"><a href="/yazar/draoighir/" ajax="draoighir">draoighir</a><span class="k-gunun-say"><svg class="k-ikon" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m18 15-6-6-6 6"/></svg>1</span></span></li></ol>
+				</section>
+				<section class="k-cevrimici">
+					<p><span class="k-nokta" aria-hidden="true"></span><strong class="cevrimicisay">–</strong> yazar şu an çevrim içi</p>
+									</section>
+				<nav class="k-kulzos" aria-label="kulzos">
+					<a href="https://kulzos.com/dergi/" target="_blank" rel="noopener"><svg class="k-ikon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5v14ZM4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg>kulzos dergi</a>
+					<a href="/istatistikler/genel/" ajax="istatistikler"><svg class="k-ikon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18M8 17v-4M13 17V8M18 17v-7"/></svg>istatistikler</a>
+					<a href="/bilgi/kurallar/"><svg class="k-ikon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20ZM12 16v-4M12 8h.01"/></svg>bilgi merkezi</a>
+					<a href="#" onclick="modalkutu('iletişim', 'iletisim', '', ''); return false"><svg class="k-ikon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2ZM22 6l-10 7L2 6"/></svg>iletişim</a>
+					<p class="k-sosyal">
+						<a href="https://www.instagram.com/kulzosozluk/" target="_blank" rel="noopener">instagram</a>
+						<a href="https://twitter.com/kulzoSozluk" target="_blank" rel="noopener">twitter</a>
+						<a href="https://www.facebook.com/kulzosozluk/" target="_blank" rel="noopener">facebook</a>
+					</p>
+					<p class="k-telif">© 2016–2026 kulzos</p>
+				</nav>
+					</div>
+	</div>
+</aside>
+<div id="content">
+                    <script type="text/html" id="baslik">
+
+						<div id="baslikcontent" class="json_enabled k-baslik">
+
+    <div class="topic-top k-baslik-ust">
+
+        <div class="k-baslik-satir">
+
+            <h1 class="cufon k-baslik-ad">
+
+                <a class="baslik"
+
+                   data-bind="attr: {bid:bid, 'href': core_link, title: 'bu başlık toplam '+ hit +' kere okundu', data: baslik,filtre: $data.filtre,q: $data.q}, text:baslik"></a>
+
+            </h1>
+
+            <!-- ko if: bid>0 -->
+
+            <div class="k-baslik-eylem">
+
+                <a data-bind="visible: $data.kategori_link, attr: {'href': $data.kategori_link, ajax: $data.kategori_ajax}"
+
+                   title="kategori sayfasına git" class="k-dugme k-dugme-hayalet k-dugme-kucuk">kategori</a>
+
+                <!-- ko if: sesYetki -->
+
+                <a data-bind="visible: $data.takip==0" onclick="basliktakip($('.cufon a.baslik').attr('bid'))"
+
+                   title="başlığı takip et" class="k-dugme k-dugme-cizgi k-dugme-kucuk"
+
+                   id="basliktakipet">takip et</a>
+
+                <a data-bind="visible: $data.takip==1" onclick="basliktakip($('.cufon a.baslik').attr('bid'))"
+
+                   title="başlığı takip etmeyi bırak" class="k-dugme k-dugme-hayalet k-dugme-kucuk k-takipte"
+
+                   id="basliktakipbirak">takipte</a>
+
+                <!-- /ko -->
+
+                <a data-bind="visible: $data.yazar_link, attr: {'href': $data.yazar_link, ajax: $data.yazar_ajax}"
+
+                   title="yazar sayfasına git" class="k-dugme k-dugme-hayalet k-dugme-kucuk">yazar</a>
+
+                <a data-bind="visible: sesYetki != 'admin' && sesYetki != 'mod'"
+
+                   onclick="modalkutuNew('başlık şikayet & öneri', 'basliksikayet')"
+
+                   title="şikayet & öneri" aria-label="şikayet & öneri" class="k-ikon-dugme k-ikon-kucuk" id="sorunbildir"><svg class="k-ikon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 22V4a1 1 0 0 1 1-1h12l-2 4 2 4H5"/></svg></a>
+
+            </div>
+
+            <!-- /ko -->
+
+        </div>
+
+        <!-- ko if: bid>0 -->
+
+        <p class="k-baslik-bilgi">
+
+            <span data-bind="text: ($data.toplamentry || 0) + ' girdi'"></span>
+
+            <span data-bind="visible: $data.hit, text: '· ' + $data.hit + ' okunma'"></span>
+
+        </p>
+
+        <!-- /ko -->
+
+        <div class="baslikalt k-baslik-arac">
+
+            <!-- ko if: bid>0 -->
+
+            <div class="dropdown inline">
+
+                <a class="dropdown-toggle k-arac" data-toggle="dropdown" role="button">filtrele<svg class="k-ikon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></a>
+
+                <ul class="dropdown-menu k-acilir k-arac-menu">
+
+                    <li><a onclick="icAramaGetir()">başlık içi arama</a></li>
+
+                    <li class="divider"></li>
+
+                    <li><a data-bind="attr: {href: core_link + 'bugun'}">bugün</a></li>
+
+                    <li><a data-bind="attr: {href: core_link + 'dun'}">dün</a></li>
+
+                    <li><a data-bind="attr: {href: core_link + 'hafta'}">bu hafta</a></li>
+
+                    <li><a data-bind="attr: {href: core_link + 'ay'}">bu ay</a></li>
+
+                    <li><a data-bind="attr: {href: core_link + 'gecenay'}">geçen ay</a></li>
+
+                    <li class="divider"></li>
+
+                    <li><a data-bind="attr: {href: core_link + 'guncel'}">güncelliğe göre</a></li>
+
+                    <li><a data-bind="attr: {href: core_link + 'oy'}">iyiden kötüye</a></li>
+
+                    <!-- ko if: sesYetki -->
+
+                    <li class="divider"></li>
+
+                    <li><a data-bind="attr: {href: core_link + 'ben'}">benimkiler <span class="k-sayi" data-bind="text: entry_benim"></span></a></li>
+
+                    <li><a data-bind="attr: {href: core_link + 'takip'}">takip edilenler <span class="k-sayi" data-bind="text: entry_takip"></span></a></li>
+
+                    <!-- /ko -->
+
+                </ul>
+
+            </div>
+
+            <div class="dropdown inline">
+
+                <a class="dropdown-toggle k-arac" data-toggle="dropdown" role="button">kategori<svg class="k-ikon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></a>
+
+                <ul class="dropdown-menu k-acilir k-arac-menu">
+
+                    <li><a data-bind="attr: {href: core_link + 'kategori-0'}">kategorisiz</a></li>
+
+                    <!-- ko foreach: kategori_list -->
+
+                    <li><a data-bind="attr: {href: link, data:$parent.baslikisim, bid:$parent.bid}, text: cat"></a></li>
+
+                    <!-- /ko -->
+
+                </ul>
+
+            </div>
+
+            <!-- /ko -->
+
+            <div class="dropdown inline">
+
+                <a class="dropdown-toggle k-arac" data-bind="attr: {'data-bkzlar':baslikisim}" data-toggle="dropdown" role="button">bkzlar<svg class="k-ikon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></a>
+
+                <ul class="dropdown-menu k-acilir k-arac-menu" id="bkzlar">
+
+                    <li><span class="dropdown-menu-title">yönlendirmeler</span></li>
+
+                    <li><span class="dropdown-menu-title">yükleniyor</span></li>
+
+                </ul>
+
+            </div>
+
+            <div class="dropdown inline">
+
+                <a class="dropdown-toggle k-arac" data-toggle="dropdown" role="button">araştır<svg class="k-ikon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></a>
+
+                <ul class="dropdown-menu k-acilir k-arac-menu">
+
+                    <li><a data-bind="attr: {href:'https://www.google.com.tr/search?q='+baslikisim}" target="_blank" rel="nofollow">google</a></li>
+
+                    <li><a data-bind="attr: {href:'https://tr.wikipedia.org/w/index.php?title=%C3%96zel:Ara&fulltext=Ara&search='+baslikisim}" target="_blank" rel="nofollow">vikipedi</a></li>
+
+                    <li><a data-bind="attr: {href:'https://en.wikipedia.org/wiki/Special:Search?fulltext=Search&search='+baslikisim}" target="_blank" rel="nofollow">wikipedia</a></li>
+
+                    <li><a data-bind="attr: {href:'https://www.youtube.com/results?search_query='+baslikisim}" target="_blank" rel="nofollow">youtube</a></li>
+
+                </ul>
+
+            </div>
+
+            <!-- ko if: bid>0 -->
+
+            <div class="dropdown inline">
+
+                <a class="dropdown-toggle k-arac" data-toggle="dropdown" role="button">paylaş<svg class="k-ikon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></a>
+
+                <ul class="dropdown-menu k-acilir k-arac-menu">
+
+                    <li><a data-bind="attr: {href:'https://www.facebook.com/sharer/sharer.php?u=https://kulzos.com/'+share_link}" target="_blank" rel="nofollow">facebook</a></li>
+
+                    <li><a data-bind="attr: {href:'https://twitter.com/share?text='+baslikisim+'&url=https://kulzos.com/'+share_link}" target="_blank" rel="nofollow">twitter</a></li>
+
+                </ul>
+
+            </div>
+
+            <!-- /ko -->
+
+            <a data-bind="visible: $data.aktar" class="k-arac" href="/hesap/ecnebi/1">hadi aktar beni</a>
+
+            <!-- ko if: bid>0 -->
+
+            <a data-bind="visible: sesYetki == 'user'" onclick="modalkutuNew('foto öner', 'fotooner')" class="k-arac">foto öner</a>
+
+            <a data-bind="visible: sesYetki == 'admin' || sesYetki == 'mod'" onclick="modalkutuNew('düzenle', 'basliklar')" class="k-arac">yönet</a>
+
+            <a data-bind="visible: sesYetki == 'admin' || sesYetki == 'mod'" onclick="modalkutuNew('foto ekle', 'yenifoto')" class="k-arac">foto ekle</a>
+
+            <div class="inline" data-bind="if: arama">
+
+                <form class='inline' onsubmit='return icArama()'><input type='text' id='ic-arama' placeholder='başlık içi arama' data-bind="value:arama"></form>
+
+            </div>
+
+            <nav class="pager k-sayfala" data-bind="html: pager, visible: $data.toplamsayfa > 1"></nav>
+
+            <!-- /ko -->
+
+        </div>
+
+    </div>
+
+    <div class="info k-bilgi" data-bind="visible: $data.info, text: $data.info"></div>
+
+    <!-- ko if: bid>0 -->
+
+    <div data-bind="if: $data.oncesinigoster" class="k-tumu">
+
+        <a data-bind="attr: {href: core_link}, text: oncesiMetin || 'önceki girdiler'" class="btn tumunugoster k-dugme k-dugme-cizgi"></a>
+
+    </div>
+
+    <ol class="entrylist k-girdiler" data-bind="foreach: entry_list">
+
+        <li data-bind="attr: {id:'entry'+id,yazar:yazar,cate:cateson,sayi: yorumsayi,oyum: oyum,fav: fav,snr: snr}">
+
+            <entry data-bind="html: entry"></entry>
+
+            <p class="devamini" data-bind="visible: isOverflown($element,$data.isExtended)"><a class="btn k-dugme k-dugme-cizgi">hepsini göster<svg class="k-ikon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></a></p>
+
+            <div class="entryalt1 k-girdi-meta">
+
+                <a class="k-yazar" data-bind="text: yazar, attr: {ajax: yazar,href: '/yazar/' + yazarLink}"></a>
+
+                <span class="k-girdi-tarih" data-bind="attr: {title: time(tarih,2)}, text: time(tarih,localStorage.dateSetting)"></span>
+
+                <span class="k-girdi-duzelt" data-bind="html: edittarihi"></span>
+
+                <span class="gp" data-bind="html: girdiPuanHtml($data)"></span>
+
+                <a class="seslendir k-girdi-ses" title="seslendir" aria-label="girdiyi seslendir"
+
+                   data-bind="attr: {'data-eid': id, 'data-yazar': yazar}"><i class="fa fa-play"></i><i class="fa fa-pause"></i></a>
+
+                <a data-bind="attr: {data: $parent.baslikisim, href: '/entry/' + id, eid: id}, text: '#'+id"
+
+                   class="entrynum"></a>
+
+            </div>
+
+            <div data-bind="html:entryalt(id, yazar, yorumsayi, cateson, oyum, fav, snr, izle), attr: {id:'eid'+id}"
+
+                 class="entryalt2 k-girdi-eylem"></div>
+
+            <!-- ko if: yorum_list -->
+
+            <div class="k-yorumlar" data-bind="attr: {id:'yorumdiv'+id}">
+
+                <ol class="yorumlist" data-bind="attr: {id:'yorumlist'+id}">
+
+                    <!-- ko foreach: yorum_list -->
+
+                    <div class="yorum_nick">
+
+                        <div class="comment-avatar img-circle" data-bind="style: { backgroundImage: ava}"></div>
+
+                        <a class="comment-user"
+
+                           data-bind="text: kisalt(yazar,50), attr: {ajax: yazar,href: '/yazar/' + yazarLink}"></a>
+
+                    </div>
+
+                    <li data-bind="attr: {yazar: yazar,id: 'yorum' + id}">
+
+                        <div class="yorumalt0"></div>
+
+                        <p data-bind="html: yorum"></p>
+
+                        <div class="yorumalt1">*<!-- ko text: id --><!--/ko--> · <span
+
+                                data-bind="attr: {title: time(tarih,2)}, text: time(tarih,localStorage.dateSetting)"></span>
+
+                            <span data-bind="if:edittarihi>0"><!-- ko text: ' · düzeltme: '+time(edittarihi,localStorage.dateSetting) -->
+
+                                <!--/ko--></span>
+
+                        </div>
+
+                        <div data-bind="html: yorumalt(id, yazar, sessionNick,oyum), attr: {id: 'yid' + id}"
+
+                             class="yorumalt2"></div>
+
+                    </li>
+
+                    <!-- /ko -->
+
+                    <nav class="pager pager-bottom k-sayfala" data-bind="html: yorumPager"></nav>
+
+                    <!-- ko if: $parent.sesYetki -->
+
+                    <section class="yorumgonder" data-bind="attr: {id: 'yorumgonder' + id}">
+
+                        <div id="yorumsonuc"></div>
+
+                        <div class="aparatlar">
+
+                            <textarea data-bind="attr: {id: 'yorumt'+id},textInput: yorumText"
+
+                                      placeholder="girdi hakkında yorum yazmak isterseniz buraya yazabilirsiniz..."></textarea>
+
+                            <div class="entrysecenek" data="yorum"
+
+                                 data-bind="html:entrysecenekaltnew('yorum'), attr: {yid: id}"></div>
+
+                        </div>
+
+                    </section>
+
+                    <!-- /ko -->
+
+                </ol>
+
+            </div>
+
+            <!-- /ko -->
+
+        </li>
+
+    </ol>
+
+    <!-- /ko -->
+
+    <!-- ko if: bid==0 -->
+
+    <p class="k-bos">
+
+        yeni bir başlık açmak üzeresiniz. eğer buluntular var ise yeni başlık açmadan önce onlara bir göz
+
+        atabilirsiniz.
+
+    </p>
+
+    <!-- /ko -->
+
+    <!-- ko if: $data.nas_list  -->
+
+    <!-- ko if: $data.nas_list.length > 0  -->
+
+    <div class="nasreddin k-buluntu">
+
+        <div class="nasreddin-title"><a href="/60783/nasreddin-hoca-buluntulari/">nasreddin hoca buluntuları</a>
+
+        </div>
+
+        <ul data-bind="foreach: nas_list">
+
+            <li><a data-bind="attr: {href: link, data: baslik, bid: bid}, text: baslik"></a></li>
+
+        </ul>
+
+    </div>
+
+    <!-- /ko -->
+
+    <!-- /ko -->
+
+    <div data-bind="if: $data.ukdeyazar" class="k-bos">
+
+        bu başlık <b><a data-bind="attr: {href: '/yazar/'+ukdeyazarlink}, text: ukdeyazar"></a></b> tarafından ukde
+
+        olarak
+
+        kaydedilmiş
+
+    </div>
+
+    <!-- ko if: bid>0 -->
+
+    <div data-bind="if: !$data.ukdeyazar && entry_list.length == 0" class="k-bos">
+
+        aradığınız kriterlerde girdi bulunamadı
+
+    </div>
+
+    <div data-bind="if: $data.sonrasinigoster" class="k-tumu">
+
+        <a data-bind="attr: {href: core_link}, text: sonrasiMetin || 'sonraki girdiler'" class="btn tumunugoster k-dugme k-dugme-cizgi"></a>
+
+    </div>
+
+    <div data-bind="if: $data.digergoster" class="k-tumu">
+
+        <a data-bind="attr: {href: core_link}, text: digerMetin || 'bu başlıktaki diğer girdiler'" class="btn tumunugoster k-dugme k-dugme-cizgi"></a>
+
+    </div>
+
+    <nav class="pager pager-bottom k-sayfala k-sayfala-alt" data-bind="html: pager, visible: $data.toplamsayfa > 1 && entry_list.length > 0"></nav>
+
+    <!-- /ko -->
+
+    <section data-bind="if: $data.entry_yazabilir" class="entrygonder k-yaz">
+
+        <div id="entrysonuc"></div>
+
+        <div class="aparatlar">
+
+            <div class="k-yaz-ust">
+
+                <h2 class="cufon" data-bind="text: baslikisim + ' hakkında girdi yazmak ister misiniz?'"></h2>
+
+                <span id="ototaslak" class="small">taslak kaydedildi</span>
+
+                <button type="button" class="k-tematik" id="tematik" data-bind="attr: {'data-kademe': tematik == 2 ? 2 : 0, 'aria-pressed': tematik == 2 ? 'true' : 'false'}" data-kademe="0" aria-pressed="false" title="tematik: kapalı">
+                    <span class="k-tematik-tik" aria-hidden="true"></span>tematik
+                </button>
+
+            </div>
+
+            <textarea data-bind="textInput: $data.yazacak"
+
+                      placeholder="başlık hakkında girdi yazmak isterseniz buraya yazabilirsiniz..." id="entry">
+
+</textarea>
+
+            <!-- ko if: bid>0 -->
+
+            <div data-bind="if: $data.kategori_list.length>0" class="k-kategori-oneri">
+
+                önerilen kategoriler:
+
+                <span data-bind="foreach: kategori_list" class="cat_new">
+
+<a data-bind="attr: {catId:cid},text: cat" class="katSec"></a>
+
+</span>
+
+            </div>
+
+            <!-- /ko -->
+
+            <div class="baslikkategorisec">
+
+                <select class="tokenizationSelect2 select2-hidden-accessible" multiple="multiple" name="cat[]" id="cat">
+
+                </select>
+
+            </div>
+
+            <input data-bind="attr: {value: baslikisim}" type="hidden" id="baslikisim" name="baslikisim">
+
+            <input data-bind="attr: {value: $data.entarisii}" type="hidden" id="entarisi" name="entarisi">
+
+            <input data-bind="attr: {value: kid}" type="hidden" id="kid" name="kid">
+
+            <input data-bind="attr: {value: $data.ukdeid}" type="hidden" id="uid" name="uid">
+
+            <input data-bind="attr: {value: bid>0 ? bid : baslikisim}" type="hidden" id="bid" name="bid">
+
+            <input type="hidden" id="yenibasligim" name="yenibasligim" data-bind="attr: {value: bid>0 ? '0' : '1'}">
+
+            <div data="baslik"
+
+                 data-bind="attr: {data: bid>0 ? 'baslik' : 'yeni'},html:entrysecenekaltnew(bid>0 ? 'baslik' : 'yeni', !$data.entarisii)"></div>
+
+        </div>
+
+    </section>
+
+</div>
+
+                    </script>
+
+                    <div data-bind="template: { name: 'baslik', foreach: basa() }" id="baslikcontent" class="json_enabled"></div>
+
+					<div id="subcontent"><script>
+    		datatoshow = {"json":1,"takip":null,"entry_benim":null,"entry_takip":null,"hit":168303,"toplamentry":318,"bid":137,"baslik":"ek\u015fi s\u00f6zl\u00fck","baslikisim":"ek\u015fi s\u00f6zl\u00fck","core_link":"\/137\/eksi-sozluk\/","arama":null,"toplamsayfa":13,"q":null,"pager":"<select class=\"btn\"><option selected>1<\/option><option>2<\/option><option>3<\/option><option>4<\/option><option>5<\/option><option>6<\/option><option>7<\/option><option>8<\/option><option>9<\/option><option>10<\/option><option>11<\/option><option>12<\/option><option>13<\/option><\/select>\/<a href=\"\/137\/eksi-sozluk\/13\/\" page=\"13\" title=\"son sayfa\" class=\"btn\">13<\/a><a href=\"\/137\/eksi-sozluk\/2\/\" page=\"2\" title=\"sonraki sayfa\" class=\"btn\"><i class=\"fa fa-angle-right\"><\/i><\/a>","core_link_deleted":"\/137\/eksi-sozluk\/\" data=\"ek\u015fi s\u00f6zl\u00fck\" bid=\"137","share_link":"137\/eksi-sozluk\/","kategori_list":[{"cat":"web sitesi","cid":58,"link":"\/137\/eksi-sozluk\/kategori-58\/"}],"sayy":"1","entry_list":[{"id":472,"yazar":"Monovas","yazarLink":"monovas","tarih":1476622898,"edittarih":0,"edittarihi":"","href":"\/entry\/472\/\" eid=\"472","cateson":"web sitesi","yorumsayi":0,"entry":"hakk\u0131nda, hi\u00e7 yoktan <a class='permalink' data='g\u00fcndem' href='\/12519\/gundem' title='g\u00fcndem'>g\u00fcndem<\/a>i takip edebiliyoruz diyece\u011fim ama art\u0131k o da pek kalmad\u0131 sanki. eskiden daha kapsaml\u0131yd\u0131 g\u00fcndem ile ilgili ba\u015fl\u0131klar fakat \u015fimdilerde zaten herkesin haberdar oldu\u011fu \u015feyler g\u00fcndeme ta\u015f\u0131n\u0131yor ve onlar hakk\u0131nda bir s\u00fcr\u00fc ezberden yorum yap\u0131l\u0131yor. <br> <br> <br> <br>","izle":0,"fav":"","snr":"","oyum":null,"arti":3,"ilik":0,"eksi":0,"favori":0,"yorum_list":null,"yorumText":""},{"id":578,"yazar":"chachacha","yazarLink":"chachacha","tarih":1476650868,"edittarih":0,"edittarihi":"","href":"\/entry\/578\/\" eid=\"578","cateson":"web sitesi","yorumsayi":0,"entry":"bug\u00fcn can\u0131m \u00e7ekti bi menemen yapay\u0131m dedim. K\u0131\u015fl\u0131k olarak haz\u0131rlad\u0131\u011f\u0131m\u0131z kavanozlardan birisini a\u00e7t\u0131m. G\u00f6r\u00fcnt\u00fcs\u00fc do\u011fall\u0131\u011f\u0131n\u0131 kaybetmi\u015fti. Dedim ki han\u0131m \u015funa bir bakar m\u0131s\u0131n. Bakt\u0131 bu ek\u015fi, bozulmu\u015f dedi.","izle":0,"fav":"","snr":"","oyum":null,"arti":3,"ilik":0,"eksi":1,"favori":1,"yorum_list":null,"yorumText":""},{"id":1448,"yazar":"larden loughness","yazarLink":"larden-loughness","tarih":1477403677,"edittarih":0,"edittarihi":"","href":"\/entry\/1448\/\" eid=\"1448","cateson":"web sitesi","yorumsayi":0,"entry":"benim i\u00e7in her daim \u00e7ok \u00f6zel bir yere sahip olacak eski yuvam. <br> <br>ek\u015fi s\u00f6zl\u00fckte son yazd\u0131\u011f\u0131m ba\u015fl\u0131k kulzos oldu. orada yeni bir entry daha girece\u011fime ise pek ihtimal vermiyorum. \u00e7ok g\u00fczel bir yerdi ek\u015fi s\u00f6zl\u00fck takriben 14-15 sene \u00f6nce. umar\u0131m buras\u0131 da <a class='permalink' data='eski' href='\/35550\/eski' title='eski'>eski<\/a> ek\u015fi s\u00f6zl\u00fck kadar g\u00fczel olacak.","izle":0,"fav":"","snr":"","oyum":null,"arti":9,"ilik":0,"eksi":0,"favori":1,"yorum_list":null,"yorumText":""},{"id":1461,"yazar":"fly","yazarLink":"fly","tarih":1477407893,"edittarih":0,"edittarihi":"","href":"\/entry\/1461\/\" eid=\"1461","cateson":"web sitesi","yorumsayi":0,"entry":"\u00e7e\u015fitli mecralarda \u00e7aylak onay s\u0131ras\u0131 beklerken yazd\u0131\u011f\u0131m, sonras\u0131nda da y\u00fcz\u00fcne bakma gere\u011fi duymad\u0131\u011f\u0131m s\u00f6zl\u00fck. ","izle":0,"fav":"","snr":"","oyum":null,"arti":2,"ilik":0,"eksi":1,"favori":0,"yorum_list":null,"yorumText":""},{"id":1473,"yazar":"rosante","yazarLink":"rosante","tarih":1477412995,"edittarih":0,"edittarihi":"","href":"\/entry\/1473\/\" eid=\"1473","cateson":"web sitesi","yorumsayi":0,"entry":"\u00e7aylakken bende olan yazma hissinin yazar olmamla birlikte u\u00e7up gitti\u011fi mecra ki bu da meta s\u00f6zl\u00fck'\u00fcn kapanmas\u0131yla yak\u0131n vakitlere tekab\u00fcl etmekte. g\u00f6z\u00fcmde b\u00fcy\u00fctt\u00fc\u011f\u00fcm ek\u015fi s\u00f6zl\u00fck nedense mesaj kutuma gelen mesajlardan ibaretmi\u015f gibi.  \r <br>sevemedim.","izle":0,"fav":"","snr":"","oyum":null,"arti":2,"ilik":0,"eksi":0,"favori":0,"yorum_list":null,"yorumText":""},{"id":1539,"yazar":"nottobe","yazarLink":"nottobe","tarih":1477428671,"edittarih":0,"edittarihi":"","href":"\/entry\/1539\/\" eid=\"1539","cateson":"web sitesi","yorumsayi":0,"entry":"Nerde o eski bayramlar s\u00f6yleminin s\u00f6zl\u00fck camias\u0131ndaki kar\u015f\u0131l\u0131\u011f\u0131. Ki\u015filer ve olaylar bu kadar de\u011fi\u015fmi\u015fken 'eskisi gibi' \u00f6zlemi anlams\u0131z, sonu\u00e7 vermeyecek bir temenni sadece.","izle":0,"fav":"","snr":"","oyum":null,"arti":2,"ilik":0,"eksi":0,"favori":0,"yorum_list":null,"yorumText":""},{"id":3486,"yazar":"larden loughness","yazarLink":"larden-loughness","tarih":1478465123,"edittarih":0,"edittarihi":"","href":"\/entry\/3486\/\" eid=\"3486","cateson":"web sitesi","yorumsayi":0,"entry":"girdilerimi al\u0131p aktar\u0131m i\u00e7in kulzos veritaban\u0131na att\u0131\u011f\u0131m\u0131zdan beri vakti zaman\u0131nda b\u00fcnyesinde yazarken bildi\u011fin troll oldu\u011fumu anlad\u0131\u011f\u0131m s\u00f6zl\u00fck. \u00e7\u00fcnk\u00fc aktaracak girdi bulmakta zorlan\u0131yorum. aktard\u0131klar\u0131mda bire bir ba\u015fl\u0131k ve girdi olmuyor genelde. \r <br> \r <br>elbet hep \u00f6yle de\u011fildim. ek\u015fi s\u00f6zl\u00fc\u011f\u00fcn bozulmas\u0131n\u0131n beni de bozdu\u011funu fark ettim. kulzos'da, meta ile \u00e7\u0131kt\u0131\u011f\u0131m\u0131z yolculu\u011fun devam\u0131nda, tersini ba\u015farmak dile\u011fiyle. ","izle":0,"fav":"","snr":"","oyum":null,"arti":3,"ilik":0,"eksi":0,"favori":0,"yorum_list":null,"yorumText":""},{"id":4721,"yazar":"rias","yazarLink":"rias","tarih":1478950513,"edittarih":0,"edittarihi":"","href":"\/entry\/4721\/\" eid=\"4721","cateson":"web sitesi","yorumsayi":0,"entry":"ana sayfas\u0131na dahi girilemeyen s\u00f6zl\u00fck <br> <br>'b\u00fcy\u00fck ba\u015far\u0131s\u0131zl\u0131klar s\u00f6zkonusu <br>merhaba. ek\u015fi s\u00f6zl\u00fck'te bizim test etmeyi unuttu\u011fumuz ya da biliyor olsak bile d\u00fczeltmeye vakit ay\u0131ramad\u0131\u011f\u0131m\u0131z bir \u015fey yapmay\u0131 ba\u015fard\u0131n\u0131z. bu ya\u015fad\u0131\u011f\u0131n\u0131z problemi kenara k\u00f6\u015feye kaydettik ve ilgilenece\u011fiz. bu arada siz ana sayfaya d\u00f6nerseniz oradan hi\u00e7bir \u015fey olmam\u0131\u015f gibi devam etmeyi deneyebilirisiniz. e\u011fer ana sayfa da yamulduysa s\u0131\u00e7t\u0131k. \u00e7akt\u0131rmay\u0131n.'","izle":0,"fav":"","snr":"","oyum":null,"arti":1,"ilik":0,"eksi":0,"favori":0,"yorum_list":null,"yorumText":""},{"id":4722,"yazar":"Monovas","yazarLink":"monovas","tarih":1478953428,"edittarih":0,"edittarihi":"","href":"\/entry\/4722\/\" eid=\"4722","cateson":"web sitesi","yorumsayi":0,"entry":"sistem \u00e7\u00f6km\u00fc\u015ft\u00fcr. hangi sistem? hangisinin \u00e7\u00f6kt\u00fc\u011f\u00fc bug\u00fcn yar\u0131n netle\u015fir herhalde. <br>hangisi oldu\u011fu konusundan ikilemde kalmam\u0131n sebebi ise ek\u015finin memleketin ortalamas\u0131 oldu\u011funun d\u00fc\u015f\u00fcnmem. eskisi gibi de\u011fil diyoruz ve bundan \u015fikayet ediyoruz. evet de\u011fil. evrildi\u011fi \u015fey ise tarafs\u0131z ve herkese a\u00e7\u0131k bir mecra olmas\u0131yd\u0131.  bu haline dahi tahamm\u00fcl edilememesi sonucu bir sistem sorunu ile kar\u015f\u0131 kar\u015f\u0131ya isek o sistem \u00e7\u00f6km\u00fc\u015ft\u00fcr. ge\u00e7mi\u015f olsun.","izle":0,"fav":"","snr":"","oyum":null,"arti":0,"ilik":0,"eksi":0,"favori":0,"yorum_list":null,"yorumText":""},{"id":4723,"yazar":"larden loughness","yazarLink":"larden-loughness","tarih":1478953939,"edittarih":0,"edittarihi":"","href":"\/entry\/4723\/\" eid=\"4723","cateson":"web sitesi","yorumsayi":0,"entry":"muhtemelen bug\u00fcn teknik bir sorun ya\u015famaktad\u0131r. nitekim bir tane noktal\u0131 virg\u00fcl unuttum diye test ortam\u0131 anam\u0131 a\u011flatt\u0131 bug\u00fcn. koskoca ek\u015fi s\u00f6zl\u00fck'te de sorunlar olabilir elbet. k\u0131sa s\u00fcrede \u00e7\u00f6z\u00fclece\u011fini san\u0131yorum.","izle":0,"fav":"","snr":"","oyum":null,"arti":2,"ilik":0,"eksi":1,"favori":0,"yorum_list":null,"yorumText":""},{"id":6040,"yazar":"thedirector","yazarLink":"thedirector","tarih":1479373353,"edittarih":0,"edittarihi":"","href":"\/entry\/6040\/\" eid=\"6040","cateson":"web sitesi","yorumsayi":0,"entry":"ba\u015fl\u0131klar\u0131n\u0131 engelle uygulamas\u0131yla aktroll zulm\u00fcn\u00fc minimize eden s\u00f6zl\u00fck.  <br> <br>art\u0131k daha az g\u00f6r\u00fclecekler ya da hi\u00e7 g\u00f6r\u00fclmeyecekler.","izle":0,"fav":"","snr":"","oyum":null,"arti":0,"ilik":0,"eksi":0,"favori":0,"yorum_list":null,"yorumText":""},{"id":6092,"yazar":"hands up","yazarLink":"hands-up","tarih":1479384330,"edittarih":0,"edittarihi":"","href":"\/entry\/6092\/\" eid=\"6092","cateson":"web sitesi","yorumsayi":0,"entry":"son d\u00f6nem goygoylara ra\u011fmen halen kutsal bilgi kayna\u011f\u0131 olan s\u00f6zl\u00fck.","izle":0,"fav":"","snr":"","oyum":null,"arti":0,"ilik":0,"eksi":0,"favori":0,"yorum_list":null,"yorumText":""},{"id":17086,"yazar":"thedirector","yazarLink":"thedirector","tarih":1483219284,"edittarih":0,"edittarihi":"","href":"\/entry\/17086\/\" eid=\"17086","cateson":"web sitesi","yorumsayi":0,"entry":"su an icin girilemeyen sozluk. ","izle":0,"fav":"","snr":"","oyum":null,"arti":0,"ilik":0,"eksi":1,"favori":0,"yorum_list":null,"yorumText":""},{"id":18914,"yazar":"pokilertoner","yazarLink":"pokilertoner","tarih":1484335881,"edittarih":0,"edittarihi":"","href":"\/entry\/18914\/\" eid=\"18914","cateson":"web sitesi","yorumsayi":0,"entry":"debe'yi kaldiracaklarmis. iyice kakasi cikmisti zaten sansur geldigi zaman. yazarlara sormadan kafalarina gore her seyi yok ettiler. sadece rezalet basliklari acmak icin ideal bir yer oldu benim icin. lagim medyasi yuzunden bakardim eskiden ama reddit denen sey var. pop up ekleyecekler neredeyse para icin sozluge.","izle":0,"fav":"","snr":"","oyum":null,"arti":0,"ilik":0,"eksi":0,"favori":0,"yorum_list":null,"yorumText":""},{"id":27208,"yazar":"pokilertoner","yazarLink":"pokilertoner","tarih":1488317550,"edittarih":0,"edittarihi":"","href":"\/entry\/27208\/\" eid=\"27208","cateson":"web sitesi","yorumsayi":0,"entry":"son iki saattir kafayi yedi gibi. yavas acilmalar surekli 504 gateway error demeler durduk yere cikis yapmalar.","izle":0,"fav":"","snr":"","oyum":null,"arti":0,"ilik":0,"eksi":0,"favori":0,"yorum_list":null,"yorumText":""},{"id":31283,"yazar":"morgase","yazarLink":"morgase","tarih":1490280171,"edittarih":0,"edittarihi":"","href":"\/entry\/31283\/\" eid=\"31283","cateson":"web sitesi","yorumsayi":0,"entry":"eskiden bi\u015feyler \u00f6\u011frenmek i\u00e7in ilk ba\u015fvurdu\u011fum kaynaklardan biri olan ama pop\u00fclerle\u015ftik\u00e7e bu \u00f6zelli\u011fini yitirmi\u015f s\u00f6zl\u00fck. art\u0131k bi\u015feyler \u00f6\u011frenmek i\u00e7in de\u011fil de g\u00fcndemi takip etmek i\u00e7in girer oldum. kim kiminle ne yapm\u0131\u015f, ak\u015fam hangi ma\u00e7 var, ba\u015fbakan bug\u00fcn ne demi\u015f, muhalefet neler yapm\u0131\u015f, hangi k\u00f6\u015fe yazar\u0131 ne demi\u015f. gazete okuma ek\u015fi s\u00f6zl\u00fck oku, g\u00fcndemi b\u00f6yle takip et; ehi ehi.. bi de girip birilerine \u00e7emkirip \u00e7\u0131k\u0131yorum, rahatlat\u0131yo. s\u00f6zl\u00fck de\u011fil, i\u00e7ini d\u00f6kme mecra\u0131","izle":0,"fav":"","snr":"","oyum":null,"arti":2,"ilik":0,"eksi":0,"favori":0,"yorum_list":null,"yorumText":""},{"id":39915,"yazar":"15 temmuz demokrasi nicki ","yazarLink":"15-temmuz-demokrasi-nicki","tarih":1494710149,"edittarih":0,"edittarihi":"","href":"\/entry\/39915\/\" eid=\"39915","cateson":"web sitesi","yorumsayi":0,"entry":"bug\u00fcn yap\u0131lan kad\u0131k\u00f6y zirvesinde g\u00f6rd\u00fc\u011f\u00fcm kadar\u0131yla s\u00f6zl\u00fck ciddi ciddi 30'luk teyze amca kayn\u0131yor yav.\r <br>","izle":0,"fav":"","snr":"","oyum":null,"arti":0,"ilik":0,"eksi":1,"favori":0,"yorum_list":null,"yorumText":""},{"id":41386,"yazar":"joker","yazarLink":"joker","tarih":1495736698,"edittarih":0,"edittarihi":"","href":"\/entry\/41386\/\" eid=\"41386","cateson":"web sitesi","yorumsayi":0,"entry":"Yazar\u0131 oldu\u011fum bir di\u011fer platform. Son d\u00f6nemde fazlas\u0131yla ter\u00f6r sevici ve bo\u015f yazarlar ile dolmu\u015ftur ve eski havas\u0131ndan geriye pek bir \u015fey kalmam\u0131\u015ft\u0131r.","izle":0,"fav":"","snr":"","oyum":null,"arti":1,"ilik":0,"eksi":0,"favori":0,"yorum_list":null,"yorumText":""},{"id":41442,"yazar":"fly","yazarLink":"fly","tarih":1495748476,"edittarih":0,"edittarihi":"","href":"\/entry\/41442\/\" eid=\"41442","cateson":"web sitesi","yorumsayi":0,"entry":"2-3 kelimelik, s\u0131rf i\u015f olsun diye, d\u00fc\u015f\u00fcnmeden yazd\u0131\u011f\u0131m entrylerin iki hatta \u00fc\u00e7 basamakl\u0131 be\u011feniler ald\u0131\u011f\u0131, hatta ek\u015fi \u015feylere girdi\u011fi, emek harcay\u0131p dakikalarca yazd\u0131\u011f\u0131m entrylerinse be\u011feni bir yana tepki ald\u0131\u011f\u0131 s\u00f6zl\u00fck. <a class='permalink' data='9gag' href='\/1237\/9gag' title='9gag'>9gag<\/a> gibi yani... \r <br>","izle":0,"fav":"","snr":"","oyum":null,"arti":1,"ilik":0,"eksi":0,"favori":0,"yorum_list":null,"yorumText":""},{"id":41445,"yazar":"eiri yuki","yazarLink":"eiri-yuki","tarih":1495749152,"edittarih":0,"edittarihi":"","href":"\/entry\/41445\/\" eid=\"41445","cateson":"web sitesi","yorumsayi":0,"entry":"bir zamanlar ger\u00e7ekten de kutsal bilgi kayna\u011f\u0131 olan s\u00f6zl\u00fckt\u00fcr. <br> <br>y\u0131l\u0131n ka\u00e7 oldu\u011funu hat\u0131rlam\u0131yorum ama b\u00fcy\u00fck ihtimalle 2004 sonras\u0131. adsl teknolojisine ge\u00e7ince internet \u00fczerinde daha \u00e7ok site ke\u015ffetmeye ba\u015fl\u0131yorum. bilgisayar konusunda bir \u015feyler \u00f6\u011frenmem de bu d\u00f6neme rast geliyor. kendi kendime programlama dili \u00f6\u011frenmeye \u00e7al\u0131\u015f\u0131yorum, baz\u0131 matematik problemlerini <a class='permalink' data='python' href='\/16228\/python' title='python'>python<\/a> kullanarak \u00e7\u00f6zmeye \u00e7al\u0131\u015f\u0131yorum falan... o d\u00f6nemde ke\u015ffediyorum ek\u015fi s\u00f6zl\u00fck'\u00fc. yazarlar\u0131n yazd\u0131klar\u0131ndan epey bir \u015fey \u00f6\u011frenmi\u015fimdir o d\u00f6nem. bir de bilgisayar ile ha\u015f\u0131r ne\u015fir olan yazarlar\u0131n daha bir fazla oldu\u011fu bir d\u00f6nemdi o d\u00f6nem san\u0131r\u0131m. <br> <br>mesela ruby dili hakk\u0131nda \"ne ola ki bu b\u00f6yle?\" diye merak edip ek\u015fi s\u00f6zl\u00fck'e bakm\u0131\u015ft\u0131m, oradaki yazarlar\u0131n tecr\u00fcbeleri sayesinde dil hakk\u0131nda birka\u00e7 \u015fey \u00f6\u011frenebilmi\u015ftim. <br> <br>elbette yine goygoy d\u00f6n\u00fcyordu ortada ama \u015fimdiki kadar de\u011fildi. ek\u015fi s\u00f6zl\u00fck okuyarak genel k\u00fclt\u00fcr artt\u0131rmak m\u00fcmk\u00fcnd\u00fc. <br> <br>lakin daha sonra ne olduysa sa\u00e7ma sapan ba\u015fl\u0131klar\u0131n, kendi egolar\u0131n\u0131 tatmin etmek isteyen insanlar\u0131n mekan\u0131 oldu birden bire. hen\u00fcz d\u00fcne kadar da s\u0131rf al\u0131\u015fkanl\u0131ktan giriyordum ama art\u0131k yeter dedim. ne faydas\u0131 vard\u0131 ki bana o sa\u00e7ma ba\u015fl\u0131klar\u0131 okuman\u0131n? vakit kayb\u0131 sadece... <br> <br>\u015fimdi de bombo\u015f araziye geldim. \u00e7ok mu iyi oldu sanki? bilemem... zaman g\u00f6sterecek... ama en az\u0131ndan insanlarla payla\u015fmak istedi\u011fim ama \u00e7evremden \u00f6t\u00fcr\u00fc payla\u015famad\u0131\u011f\u0131m \u015feyleri (\u00e7evremdeki insanlar\u0131n \u00e7o\u011funun ilgi alan\u0131 benimle ortak de\u011fil) burada yazar\u0131m. ama en az\u0131ndan o sa\u00e7ma sapan girdileri g\u00f6rmem diye umut ediyorum. bakal\u0131m nas\u0131l olacak...","izle":0,"fav":"","snr":"","oyum":null,"arti":5,"ilik":0,"eksi":0,"favori":0,"yorum_list":null,"yorumText":""},{"id":41447,"yazar":"yazar adam","yazarLink":"yazar-adam","tarih":1495749873,"edittarih":0,"edittarihi":"","href":"\/entry\/41447\/\" eid=\"41447","cateson":"web sitesi","yorumsayi":0,"entry":"10 y\u0131ld\u0131r yazar\u0131 oldu\u011fum fakat son aylarda kutsal bilgi kayna\u011f\u0131 olma \u00f6zelli\u011fini yitirmi\u015f platformdur. <br> <br>gerek girilen ba\u015fl\u0131klar gerek entryler olsun herkes inci s\u00f6zl\u00fck ortam\u0131 gibi birbirini ezmeye ve pop\u00fcler olmaya \u00e7al\u0131\u015f\u0131yor. ger\u00e7ekten u\u011fra\u015f\u0131p bilgi dolu kaliteli entry giren yazarlar pek umursanm\u0131yor art\u0131k. <br> <br>ayr\u0131ca an itibariyle 27.05.2017 tarihine kadar haks\u0131z sans\u00fcr uygulanan belirli  ba\u015fl\u0131klar d\u0131\u015f\u0131nda di\u011ferlerine yazmama eylemi ba\u015flatm\u0131\u015f bulunmaktad\u0131rlar.","izle":0,"fav":"","snr":"","oyum":null,"arti":0,"ilik":0,"eksi":0,"favori":0,"yorum_list":null,"yorumText":""},{"id":41465,"yazar":"kizilberisi","yazarLink":"kizilberisi","tarih":1495775118,"edittarih":0,"edittarihi":"","href":"\/entry\/41465\/\" eid=\"41465","cateson":"web sitesi","yorumsayi":0,"entry":"bilmedi\u011fim bir terim, ilk defa duydu\u011fum bir kelime, merak etti\u011fim bir film oldu\u011funda bilgi almak i\u00e7in kulland\u0131\u011f\u0131m bilgi kayna\u011f\u0131. Bunun d\u0131\u015f\u0131nda normal zamanlarda da girer bakar\u0131m tabi ne olmu\u015f ne bitmi\u015f diye.","izle":0,"fav":"","snr":"","oyum":null,"arti":1,"ilik":0,"eksi":0,"favori":0,"yorum_list":null,"yorumText":""},{"id":41466,"yazar":"vay hayvan vay","yazarLink":"vay-hayvan-vay","tarih":1495776348,"edittarih":0,"edittarihi":"","href":"\/entry\/41466\/\" eid=\"41466","cateson":"web sitesi","yorumsayi":0,"entry":"Son d\u00f6nemlerde yapm\u0131\u015f oldu\u011fu haks\u0131z sans\u00fcr, entry silme, yazar u\u00e7urma gibi hareketlerle eskisi gibi de\u011fildir. Koru hastanesi rezaletinden sonra yap\u0131lanlar \u00e7ok ac\u0131. Eksi s\u00f6zl\u00fck bitmi\u015f. ","izle":0,"fav":"","snr":"","oyum":null,"arti":0,"ilik":0,"eksi":0,"favori":0,"yorum_list":null,"yorumText":""},{"id":41655,"yazar":"Sabbracadabra","yazarLink":"sabbracadabra","tarih":1495813231,"edittarih":0,"edittarihi":"","href":"\/entry\/41655\/\" eid=\"41655","cateson":"web sitesi","yorumsayi":9,"entry":"ne h\u0131zl\u0131 sildi lan moderasyon. kim bu mod seni tan\u0131mak istiyorum yi\u011fidim bana mutlaka mesaj at. neyse tan\u0131ma gelecek olursak rezalet bir platform. ","izle":0,"fav":"","snr":"","oyum":null,"arti":2,"ilik":0,"eksi":0,"favori":0,"yorum_list":null,"yorumText":""},{"id":41691,"yazar":"yazan deve","yazarLink":"yazan-deve","tarih":1495820030,"edittarih":0,"edittarihi":"","href":"\/entry\/41691\/\" eid=\"41691","cateson":"web sitesi","yorumsayi":0,"entry":"cnn T\u00fcrk'te haberi \u00e7\u0131kan s\u00f6zl\u00fck. Buradan da anla\u015f\u0131laca\u011f\u0131 gibi T\u00fcrkiye'de g\u00fcndem belirleme potansiyeline sahip tek s\u00f6zl\u00fckt\u00fcr.  \r <br> \r <br> <a target=_blank rel=\"nofollow noopener\" href=\"\/yonlen?u=aHR0cDovL3d3dy5jbm50dXJrLmNvbS9hbXAvdHVya2l5ZS9la3NpLXNvemx1a3RlLWRpcmVuaXMtYmFzbGFkaQ\" title=\"http:\/\/www.cnnturk.com\/amp\/turkiye\/eksi-sozlukte-direnis-basladi\"><b>www.cnnturk.com\/...<\/b><\/a>\r <br>\r <br>not: h\u00fcrriyet'te de haber olmu\u015flar. \r <br>\r <br><a target=_blank href=\"http:\/\/www.hurriyet.com.tr\/amp\/eksi-sozlukte-isyan-cikti-yazarlar-direnise-gecti-40470288\" title=\"http:\/\/www.hurriyet.com.tr\/amp\/eksi-sozlukte-isyan-cikti-yazarlar-direnise-gecti-40470288\"><b>www.hurriyet.com.tr\/...<\/b><\/a>","izle":0,"fav":"","snr":"","oyum":null,"arti":0,"ilik":0,"eksi":0,"favori":0,"yorum_list":null,"yorumText":""}],"oncesiMetin":"\u00f6nceki girdiler","sonrasiMetin":"sonraki girdiler","digerMetin":"\u00f6nceki girdiler","tematik":null,"fotolar":[{"id":679,"foto":"https:\/\/img.kulzos.com\/baslik\/137\/0985efe57aed1283125d.webp","kaynak":null}],"sesYetki":null,"title":"ek\u015fi s\u00f6zl\u00fck"};
+	$(document).ready(function () {
+		vm.show(datatoshow);
+
+		var movieContainer = $(".omdb")
+		movieContainer.html('');
+		$.each(datatoshow.fotolar, function (key, value) {
+			var duzenle = (datatoshow.sesYetki == "admin" || datatoshow.sesYetki == "mod") && value.id ? `<div class="small"><a class="foto-duzenle" style="cursor: pointer;" onclick="modalkutu('foto düzenle', 'fotolar', '${value.id}', 1)">düzenle</a></div>` : "";
+			var item = $(`<div class="omdb-item"><a href="${value.foto}"><img src="${value.foto}" class="search-list-poster"></a>${duzenle}</div>`);
+			if (value.kaynak)
+				item.append($('<div class="small foto-kaynak">').append(
+					$('<a target="_blank" rel="noopener nofollow">').attr('href', value.kaynak.sayfa)
+						.text([value.kaynak.yazar, value.kaynak.lisans, 'wikimedia commons'].filter(Boolean).join(' · '))));
+			movieContainer.append(item);
+		});
+	})
+</script>
+
+				</div><div class="modal fade" id="modalkutu" tabindex="-1" role="dialog" aria-labelledby="myModalLabel" aria-hidden="true"
+     style="z-index: -1;">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <form action="" method="post" onsubmit="return modalSubmit(this)" id="modalform">
+                <div class="modal-header">
+                    <button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
+                    <h4 class="modal-title" id="myModalLabel"></h4>
+                </div>
+                <div class="modal-body">
+					yükleniyor...                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-default" data-dismiss="modal">kapat</button>
+                    <button id="modalsubmit" type="submit" class="btn btn-primary">kaydet</button>
+                    <input type="hidden" name="duzenleme" value="1"/>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+<div class="clear"></div></div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a72b3008acd4dd6a',t:'MTc5ODc0MDA2Ng=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a72b3008acd4dd6a',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+
+
+<!--<a href="--><!--">--><!--</a>-->
+
+<!--<script type="text/javascript" src="/js/defer--->
+
+<!--.min.js" async></script>-->
+
+</html>
+
