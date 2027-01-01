@@ -9,8 +9,10 @@ import androidx.compose.animation.core.animateFloat
 import androidx.compose.animation.core.infiniteRepeatable
 import androidx.compose.animation.core.rememberInfiniteTransition
 import androidx.compose.animation.core.tween
+import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -131,6 +133,7 @@ fun formatEntryDate(epochSec: Long): String {
     return fmt.format(Date(epochSec * 1000L))
 }
 
+@OptIn(ExperimentalFoundationApi::class)
 @Composable
 fun EntryCard(
     entry: Entry,
@@ -139,13 +142,21 @@ fun EntryCard(
     onAuthor: (String) -> Unit,
     onOpenEntry: (Int) -> Unit,
     modifier: Modifier = Modifier,
+    onLongPress: (() -> Unit)? = null,
 ) {
     val context = LocalContext.current
     val spans = remember(entry.html) { parser.parseEntryHtml(entry.html) }
     Column(
         modifier = modifier
             .fillMaxWidth()
-            .padding(horizontal = 20.dp, vertical = 16.dp),
+            .padding(horizontal = 14.dp, vertical = 6.dp)
+            .clip(RoundedCornerShape(22.dp))
+            .background(MaterialTheme.colorScheme.surface)
+            .then(
+                if (onLongPress != null) Modifier.combinedClickable(onClick = {}, onLongClick = onLongPress)
+                else Modifier,
+            )
+            .padding(horizontal = 16.dp, vertical = 14.dp),
     ) {
         EntryBody(
             spans = spans,

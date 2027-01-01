@@ -1,25 +1,19 @@
 package com.kulzos.android.ui.theme
 
-import android.os.Build
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.material3.MaterialExpressiveTheme
 import androidx.compose.material3.MotionScheme
 import androidx.compose.material3.Typography
 import androidx.compose.material3.darkColorScheme
-import androidx.compose.material3.dynamicDarkColorScheme
-import androidx.compose.material3.dynamicLightColorScheme
 import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.style.LineBreak
-import androidx.compose.ui.text.style.LineHeightStyle
 import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.sp
 import com.kulzos.android.data.settings.FontChoice
@@ -37,38 +31,47 @@ val LocalReaderTextStyle = staticCompositionLocalOf {
     ReaderTextStyle(FontFamily.SansSerif, 17f, 26f)
 }
 
+val BrandBlue = Color(0xFF5CA2BE)
+val DarkAccent = Color(0xFF6CC3DF)
+val DarkBg = Color(0xFF111518)
+
 private val LightColors = lightColorScheme(
-    primary = Color(0xFF1B4D3E),
-    onPrimary = Color(0xFFF7F3EA),
-    secondary = Color(0xFF8A5A2B),
+    primary = Color(0xFF17627D),
+    onPrimary = Color.White,
+    secondary = BrandBlue,
     background = Color(0xFFF7F4EE),
     surface = Color(0xFFFFFBF6),
-    onBackground = Color(0xFF1C1A16),
-    onSurface = Color(0xFF1C1A16),
-    surfaceVariant = Color(0xFFE8E1D4),
+    surfaceVariant = Color(0xFFE7EEF1),
+    onBackground = Color(0xFF1C2428),
+    onSurface = Color(0xFF1C2428),
+    onSurfaceVariant = Color(0xFF5C6B73),
+    outline = Color(0xFFD5DEE3),
 )
 
 private val DarkColors = darkColorScheme(
-    primary = Color(0xFF8FCBB3),
-    onPrimary = Color(0xFF0E241C),
-    secondary = Color(0xFFE0B07A),
-    background = Color(0xFF121614),
-    surface = Color(0xFF1A201D),
-    onBackground = Color(0xFFECE7DC),
-    onSurface = Color(0xFFECE7DC),
-    surfaceVariant = Color(0xFF2A332F),
+    primary = DarkAccent,
+    onPrimary = Color(0xFF06222C),
+    secondary = BrandBlue,
+    background = DarkBg,
+    surface = Color(0xFF1A2126),
+    surfaceVariant = Color(0xFF222B31),
+    onBackground = Color(0xFFE6EBEE),
+    onSurface = Color(0xFFE6EBEE),
+    onSurfaceVariant = Color(0xFF9BA9B1),
+    outline = Color(0xFF2A3238),
 )
 
 private val SepiaColors = lightColorScheme(
-    primary = Color(0xFF6B4F32),
-    onPrimary = Color(0xFFFBF6EC),
-    secondary = Color(0xFF8A6239),
-    background = Color(0xFFF4ECD8),
-    surface = Color(0xFFF8F1E1),
-    onBackground = Color(0xFF5B4636),
-    onSurface = Color(0xFF5B4636),
-    surfaceVariant = Color(0xFFE7D9BE),
-    onSurfaceVariant = Color(0xFF6E5846),
+    primary = Color(0xFF17627D),
+    onPrimary = Color.White,
+    secondary = BrandBlue,
+    background = Color(0xFFF3EAD7),
+    surface = Color(0xFFFAF3E3),
+    surfaceVariant = Color(0xFFECE1C9),
+    onBackground = Color(0xFF3B3124),
+    onSurface = Color(0xFF3B3124),
+    onSurfaceVariant = Color(0xFF7D6F59),
+    outline = Color(0xFFE0D3B6),
 )
 
 @Composable
@@ -77,20 +80,11 @@ fun KulzosTheme(
     content: @Composable () -> Unit,
 ) {
     val systemDark = isSystemInDarkTheme()
-    val dark = when (settings.themeMode) {
-        ThemeMode.SYSTEM -> systemDark
-        ThemeMode.LIGHT, ThemeMode.SEPIA -> false
-        ThemeMode.DARK -> true
-    }
-    val context = LocalContext.current
     val colors = when (settings.themeMode) {
         ThemeMode.SEPIA -> SepiaColors
-        else -> when {
-            Build.VERSION.SDK_INT >= Build.VERSION_CODES.S && dark -> dynamicDarkColorScheme(context)
-            Build.VERSION.SDK_INT >= Build.VERSION_CODES.S && !dark -> dynamicLightColorScheme(context)
-            dark -> DarkColors
-            else -> LightColors
-        }
+        ThemeMode.DARK -> DarkColors
+        ThemeMode.LIGHT -> LightColors
+        ThemeMode.SYSTEM -> if (systemDark) DarkColors else LightColors
     }
     val family = when (settings.fontChoice) {
         FontChoice.SANS -> FontFamily.SansSerif
@@ -102,11 +96,7 @@ fun KulzosTheme(
         LineSpacing.NORMAL -> 1.48f
         LineSpacing.RELAXED -> 1.68f
     }
-    val reader = ReaderTextStyle(
-        fontFamily = family,
-        fontSizeSp = 17f * settings.fontScale,
-        lineHeightSp = 17f * settings.fontScale * lineMultiplier,
-    )
+    val reader = ReaderTextStyle(family, 17f * settings.fontScale, 17f * settings.fontScale * lineMultiplier)
     val density = LocalDensity.current
     CompositionLocalProvider(
         LocalDensity provides Density(density.density, fontScale = density.fontScale * settings.fontScale),
@@ -115,45 +105,15 @@ fun KulzosTheme(
         MaterialExpressiveTheme(
             colorScheme = colors,
             motionScheme = MotionScheme.expressive(),
-            typography = kulzosTypography(family, lineMultiplier),
+            typography = Typography(
+                headlineSmall = TextStyle(fontFamily = family, fontWeight = FontWeight.Bold, fontSize = 24.sp, lineHeight = 30.sp),
+                titleLarge = TextStyle(fontFamily = family, fontWeight = FontWeight.Bold, fontSize = 22.sp),
+                titleMedium = TextStyle(fontFamily = family, fontWeight = FontWeight.SemiBold, fontSize = 17.sp, lineHeight = 23.sp),
+                bodyLarge = TextStyle(fontFamily = family, fontSize = 17.sp, lineHeight = (17f * lineMultiplier).sp),
+                bodyMedium = TextStyle(fontFamily = family, fontSize = 15.sp, lineHeight = 22.sp),
+                labelLarge = TextStyle(fontFamily = family, fontWeight = FontWeight.Bold, fontSize = 14.sp),
+            ),
             content = content,
         )
     }
-}
-
-private fun kulzosTypography(family: FontFamily, lineMultiplier: Float): Typography {
-    val base = TextStyle(
-        fontFamily = family,
-        lineHeightStyle = LineHeightStyle(
-            alignment = LineHeightStyle.Alignment.Center,
-            trim = LineHeightStyle.Trim.None,
-        ),
-    )
-    fun body(size: Float, weight: FontWeight = FontWeight.Normal) = base.copy(
-        fontSize = size.sp,
-        lineHeight = (size * lineMultiplier).sp,
-        fontWeight = weight,
-        lineBreak = LineBreak.Paragraph,
-    )
-    fun heading(size: Float) = base.copy(
-        fontSize = size.sp,
-        lineHeight = (size * 1.25f).sp,
-        fontWeight = FontWeight.SemiBold,
-        lineBreak = LineBreak.Heading,
-    )
-    return Typography(
-        displaySmall = heading(36f),
-        headlineLarge = heading(32f),
-        headlineMedium = heading(28f),
-        headlineSmall = heading(24f),
-        titleLarge = heading(22f),
-        titleMedium = body(16f, FontWeight.Medium),
-        titleSmall = body(14f, FontWeight.Medium),
-        bodyLarge = body(17f),
-        bodyMedium = body(15f),
-        bodySmall = body(13f),
-        labelLarge = body(14f, FontWeight.Medium),
-        labelMedium = body(12f, FontWeight.Medium),
-        labelSmall = body(11f, FontWeight.Medium),
-    )
 }

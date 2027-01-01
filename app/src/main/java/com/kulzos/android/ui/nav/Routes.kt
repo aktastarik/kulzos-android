@@ -3,16 +3,25 @@ package com.kulzos.android.ui.nav
 import kotlinx.serialization.Serializable
 
 @Serializable
-data object GundemRoute
-
-@Serializable
-data object BugunRoute
+data object HomeRoute
 
 @Serializable
 data object SearchRoute
 
 @Serializable
+data object MessagesRoute
+
+@Serializable
+data object EventsRoute
+
+@Serializable
+data object ProfileRoute
+
+@Serializable
 data object SettingsRoute
+
+@Serializable
+data object LoginRoute
 
 @Serializable
 data class TopicRoute(

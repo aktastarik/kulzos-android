@@ -4,6 +4,8 @@ import android.content.Context
 import androidx.room.Room
 import com.kulzos.android.data.local.CacheDao
 import com.kulzos.android.data.local.KulzosDatabase
+import com.kulzos.android.data.auth.LoginProtocol
+import com.kulzos.android.data.auth.SessionStore
 import com.kulzos.android.data.remote.KulzosParser
 import com.kulzos.android.data.remote.KulzosUrls
 import dagger.Module
@@ -27,20 +29,30 @@ object AppModule {
 
     @Provides
     @Singleton
-    fun provideOkHttp(@ApplicationContext context: Context): OkHttpClient {
+    fun provideOkHttp(
+        @ApplicationContext context: Context,
+        sessionStore: SessionStore,
+    ): OkHttpClient {
         val cache = Cache(File(context.cacheDir, "http"), 20L * 1024L * 1024L)
         val logging = HttpLoggingInterceptor().apply {
             level = HttpLoggingInterceptor.Level.BASIC
         }
         return OkHttpClient.Builder()
             .cache(cache)
+            .cookieJar(sessionStore)
             .connectTimeout(20, TimeUnit.SECONDS)
             .readTimeout(25, TimeUnit.SECONDS)
             .addInterceptor { chain ->
-                val request = chain.request().newBuilder()
+                val original = chain.request()
+                val builder = original.newBuilder()
                     .header("User-Agent", KulzosUrls.USER_AGENT)
-                    .build()
-                chain.proceed(request)
+                val method = original.method
+                if (sessionStore.csrfToken.isNotBlank() && method != "GET" && method != "HEAD") {
+                    builder.header(LoginProtocol.CSRF_HEADER, sessionStore.csrfToken)
+                }
+                val response = chain.proceed(builder.build())
+                sessionStore.updateCsrf(response.header(LoginProtocol.CSRF_HEADER))
+                response
             }
             .addInterceptor(logging)
             .build()

@@ -5,6 +5,7 @@ enum class FeedKind(val query: String, val title: String) {
     BUGUN("bugun", "bugün"),
     GECENYIL("gecenyil", "bir yıl önce bugün"),
     GUZEL("guzel", "en beğenilenler"),
+    TAKIP("basliktakip", "takip"),
 }
 
 enum class TopicFilter(val path: String?) {

@@ -25,6 +25,7 @@ import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewModelScope
+import com.kulzos.android.data.auth.AuthRepository
 import com.kulzos.android.data.settings.FontChoice
 import com.kulzos.android.data.settings.LineSpacing
 import com.kulzos.android.data.settings.SettingsRepository
@@ -41,7 +42,14 @@ import javax.inject.Inject
 @HiltViewModel
 class SettingsViewModel @Inject constructor(
     private val repository: SettingsRepository,
+    private val auth: AuthRepository,
 ) : ViewModel() {
+    val session = auth.sessionState
+
+    fun logout() {
+        viewModelScope.launch { auth.logout() }
+    }
+
     val settings: StateFlow<UserSettings> = repository.settings.stateIn(
         viewModelScope,
         SharingStarted.WhileSubscribed(5_000),
@@ -159,6 +167,11 @@ fun SettingsScreen(viewModel: SettingsViewModel = hiltViewModel()) {
                 "bu uygulama kulzos.com için resmi olmayan bir okuma istemcisidir. içerik yazarlarına aittir.",
                 style = MaterialTheme.typography.bodyMedium,
             )
+            val session by viewModel.session.collectAsStateWithLifecycle()
+            if (session.loggedIn) {
+                Spacer(Modifier.height(16.dp))
+                androidx.compose.material3.TextButton(onClick = viewModel::logout) { Text("çıkış yap") }
+            }
         }
     }
 }
